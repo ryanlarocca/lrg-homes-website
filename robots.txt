@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /thank-you
+Disallow: /q/
+Disallow: /Q/
+Disallow: /letter
 
 Sitemap: https://www.lrghomes.com/sitemap.xml

@@ -5,11 +5,23 @@
     { "source": "/ryan-larocca", "destination": "/about", "permanent": true },
     { "source": "/ryan", "destination": "/about", "permanent": true }
   ],
+  "rewrites": [
+    { "source": "/q/:code", "destination": "/letter" },
+    { "source": "/Q/:code", "destination": "/letter" }
+  ],
+  "headers": [
+    { "source": "/q/:code", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/Q/:code", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/letter", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ],
   "functions": {
     "api/submit-lead.js": {
       "maxDuration": 30
     },
     "api/video-event.js": {
+      "maxDuration": 10
+    },
+    "api/scan.js": {
       "maxDuration": 10
     }
   }

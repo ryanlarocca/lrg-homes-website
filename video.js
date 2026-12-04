@@ -3,7 +3,7 @@
 // Play + viewing stats. Each event is sent once per page view, to the Google tag (if present) and to /api/video-event.
 // No cookies and no personal data: a random session id lives in sessionStorage only.
 var VT = (function () {
-  var sent = {}, played = false, furthest = 0, sid = null;
+  var sent = {}, played = false, furthest = 0, sid = null, watched = [];
   try { sid = sessionStorage.getItem('lrg-vsid'); if (!sid) { sid = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('lrg-vsid', sid); } } catch (e) { sid = Math.random().toString(36).slice(2); }
   function send(id, name, quartile, detail) {
     var key = id + ':' + name + (name === 'diag' || name === 'blocked' || name === 'error' ? ':' + (detail || '').slice(0, 24) : '');
@@ -18,6 +18,9 @@ var VT = (function () {
     } catch (e) {}
   }
   function watch(id, el) {
+    // track.js (if loaded) follows the same players: it reads VT.watched and sets window.lrgOnVideo.
+    watched.push([id, el]);
+    try { if (typeof window.lrgOnVideo === 'function') window.lrgOnVideo(id, el); } catch (e) {}
     el.addEventListener('play', function () { if (!played) { played = true; send(id, 'play', 0); } });
     el.addEventListener('timeupdate', function () {
       if (!el.duration) return;
@@ -30,7 +33,7 @@ var VT = (function () {
   }
   function callTap(id) { send(id, 'call_tap', furthest); }
   function note(id, name, code, detail) { send(id, name, code, detail); }   // 'error' (media error code) / 'blocked' (the phone refused to start it)
-  return { watch: watch, callTap: callTap, note: note };
+  return { watch: watch, callTap: callTap, note: note, watched: watched };
 })();
 document.querySelectorAll('[data-video-call]').forEach(function (a) {
   a.addEventListener('click', function () { VT.callTap(a.getAttribute('data-video-call')); });
