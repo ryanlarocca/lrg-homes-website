@@ -95,6 +95,7 @@
     .lt .review { margin-bottom: 12px; padding: 20px; }
     .lt .review blockquote { margin-bottom: 12px; }
     .lt .more { color: var(--accent); font-weight: 600; }
+    .nowrap { white-space: nowrap; }
 
     .nearby { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); box-shadow: var(--card-shadow); }
     .nearby img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--bg-3); }
@@ -261,8 +262,8 @@
   };
   // Reviews: word-for-word from reviews.html (the two shortest of the three). Long ones are cut at a sentence end.
   var REVIEWS = [
-    { text: "Ryan Larocca of LRG Homes purchased my home in San Jose. In my experience Ryan was straight forward and honest. He did not play games. We agreed on a fast, as-is transaction and Ryan executed his side smoothly and as agreed.…", who: "Bill D.", when: "March 2026" },
-    { text: "Ryan helped our family with the sale of two of our investment properties. We had inherited some homes through our family trust and Ryan was able to step in and help us sell the properties.…", who: "Cynthia Riddle", when: "Los Gatos & San Jose" },
+    { text: "Ryan Larocca of LRG Homes purchased my home in San Jose. In my experience Ryan was straight forward and honest. He did not play games. We agreed on a fast, as-is transaction and Ryan executed his side smoothly and as agreed. …", who: "Bill D.", when: "March 2026" },
+    { text: "Ryan helped our family with the sale of two of our investment properties. We had inherited some homes through our family trust and Ryan was able to step in and help us sell the properties. …", who: "Cynthia Riddle", when: "Los Gatos & San Jose" },
   ];
   var CFG = {
     campaign:     'mf-jan-2027',                 // letter_campaign sent to Google
@@ -526,7 +527,7 @@
   function renderOptedOut() {
     $('page').hidden = true;
     var v = vals();
-    var num = '<a class="more" href="tel:' + esc(callNumber()) + '" id="optedCall">' + esc(v.number) + '</a>';
+    var num = '<a class="more nowrap" href="tel:' + esc(callNumber()) + '" id="optedCall">' + esc(v.number) + '</a>';
     $('optedOutBox').innerHTML = '<div class="thanks" role="status">' + rich(hasAddr() ? T.optoutDone : T.optoutDoneGeneral, v) + '</div>' +
       '<p>' + esc(T.optedOutNumber).replace('{number}', num) + '</p>';
     $('optedOut').hidden = false;

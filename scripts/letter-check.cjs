@@ -63,9 +63,10 @@ async function hide(page) {   // what a phone does when it switches to the diale
   const leadsBefore = (await (await fetch(BASE + '/__leads')).json()).length;
   await clear();
   let { ctx, page } = await newPhone(browser);
-  await page.goto(BASE + '/q/abc1234');
+  await page.goto(BASE + '/q/abc1234?look=daylight');
   await page.waitForSelector('#photo:not([hidden])');
   await page.evaluate(() => document.fonts && document.fonts.ready);
+  await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });   // load lazy images for the full-page shot
   await sleep(400);
   await shot(page, '01-owner-top');
   await shot(page, '02-owner-full', true);
@@ -270,7 +271,7 @@ async function hide(page) {   // what a phone does when it switches to the diale
   // ── 4. No photo, no year (Android) ───────────────────────────────────────
   await clear();
   ({ ctx, page } = await newPhone(browser, { ua: ANDROID_UA }));
-  await page.goto(BASE + '/q/nophoto');
+  await page.goto(BASE + '/q/nophoto?look=daylight');
   await page.waitForSelector('#addr:not([hidden])');
   await sleep(300);
   await shot(page, '09-nophoto-top');
@@ -287,7 +288,7 @@ async function hide(page) {   // what a phone does when it switches to the diale
 
   // ── 5. Opted out already ─────────────────────────────────────────────────
   ({ ctx, page } = await newPhone(browser));
-  await page.goto(BASE + '/q/optout1');
+  await page.goto(BASE + '/q/optout1?look=daylight');
   await page.waitForSelector('#optedOut:not([hidden])');
   await sleep(300);
   await shot(page, '10-opted-out');
@@ -299,7 +300,7 @@ async function hide(page) {   // what a phone does when it switches to the diale
   for (const [c, file, why] of [['zzzzzzz', '11-unknown-code', 'unknown code'], ['apidown', '12-api-down', 'api 502'], ['apislow', '13-api-timeout', 'api 502 timeout']]) {
     await clear();
     ({ ctx, page } = await newPhone(browser));
-    await page.goto(BASE + '/q/' + c + '?debug=1');
+    await page.goto(BASE + '/q/' + c + '?debug=1&look=daylight');
     await page.waitForFunction((w) => document.getElementById('debugLine').textContent.includes(w), why, { timeout: 9000 }).catch(() => {});
     await sleep(300);
     await shot(page, file);
@@ -347,6 +348,23 @@ async function hide(page) {   // what a phone does when it switches to the diale
     await p2.waitForSelector('#photo:not([hidden])');
     await sleep(300);
     if (SHOTS) await p2.screenshot({ path: path.join(OUT, '14-desktop-1440.png') });
+    await c2.close();
+  }
+  {   // the site's Night look (dark-mode phones, or after 7 pm)
+    const { ctx: c3, page: p3 } = await newPhone(browser);
+    await p3.goto(BASE + '/q/abc1234?look=night');
+    await p3.waitForSelector('#photo:not([hidden])');
+    await sleep(400);
+    await shot(p3, '15-owner-night');
+    await c3.close();
+  }
+  {
+    const c2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await c2.route(/googletagmanager/, (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    const p2 = await c2.newPage();
+    const errs = []; p2.on('pageerror', (e) => errs.push(String(e)));
+    await p2.goto(BASE + '/q/abc1234');
+    await p2.waitForSelector('#photo:not([hidden])');
     check('desktop: no horizontal scroll', await noHScroll(p2));
     check('desktop: Android-style sms link off iOS', /^sms:\+16506803671\?body=/.test(await p2.getAttribute('#textBtn', 'href')));
     check('desktop: no page errors', errs.length === 0, errs);
