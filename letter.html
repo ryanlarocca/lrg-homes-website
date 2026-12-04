@@ -92,6 +92,20 @@
     .cta2 .btn svg { width: 20px; height: 20px; }
     .cta-num { text-align: center; margin-top: 8px; font-size: .88rem; color: var(--muted); }
 
+    .email-btn { margin-top: 10px; width: 100%; justify-content: center; padding: 15px 10px; font-size: 1.02rem; }
+    .email-btn svg { width: 20px; height: 20px; }
+    .email-line { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 8px; font-size: .92rem; color: var(--muted); flex-wrap: wrap; }
+    .email-line .addr-txt { color: var(--ink-2); user-select: all; -webkit-user-select: all; word-break: break-all; }
+    .copy-btn { border: 1.5px solid var(--line); background: var(--bg-2); color: var(--accent); font-weight: 600; font-size: .85rem; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+
+    .map { margin-top: 4px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--bg-3); aspect-ratio: 4 / 3; }
+    .map iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .facts { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: .98rem; }
+    .facts th, .facts td { padding: 10px 2px; border-bottom: 1px solid var(--line); text-align: left; }
+    .facts th { font-weight: 500; color: var(--muted); width: 50%; }
+    .facts td { color: var(--ink); font-weight: 600; text-align: right; }
+    .facts-src { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+
     .how { display: grid; gap: 14px; counter-reset: h; }
     .how li { display: flex; gap: 14px; align-items: flex-start; color: var(--ink-2); line-height: 1.5; }
     .how li::before { counter-increment: h; content: counter(h); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--serif); font-weight: 600; display: flex; align-items: center; justify-content: center; margin-top: -1px; }
@@ -108,6 +122,15 @@
     .opt-form .err { color: #c0392b; font-size: .88rem; margin: -6px 0 10px; }
     html[data-theme="night"] .opt-form .err { color: #ff8a73; }
     .opt-form .btn-submit { margin: 0 0 12px; }
+    .opt-form .hint { font-size: .85rem; color: var(--muted); margin: -6px 0 12px; }
+    .opt-form .opt { font-weight: 400; color: var(--muted); font-size: .88em; }
+    .opt-form .pick { margin-bottom: 16px; }
+    .opt-form .pick > span { display: block; font-weight: 600; color: var(--ink); margin-bottom: 8px; font-size: .95rem; }
+    .opt-form .pick .chips .chip { flex: 1 1 auto; min-width: 0; padding: 11px 12px; font-size: .9rem; white-space: normal; }
+    .trap { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+    .row-link { display: block; width: 100%; margin-top: 6px; padding: 12px 4px; background: none; border: 0; text-align: left; color: var(--accent); font-weight: 600; font-size: .98rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .row-link[aria-expanded="true"] { text-decoration: none; }
+    .row-link + .opt-form { border-top: 1.5px solid var(--accent); border-radius: 12px; margin-top: 0; }
     .thanks { padding: 14px 18px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); }
     .thanks strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.2rem; margin-bottom: 2px; }
     .later { margin-top: 22px; }
@@ -155,6 +178,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
 </svg>
 
@@ -190,6 +214,15 @@
         <a class="btn btn-ghost" id="textBtn" href="sms:+16506803671"><svg><use href="#i-chat"/></svg><span id="textLabel"></span></a>
       </div>
       <p class="cta-num" id="ctaNum"></p>
+      <a class="btn btn-ghost email-btn" id="emailBtn" href="mailto:ryansvj@lrghomes.com"><svg><use href="#i-mail"/></svg><span id="emailLabel"></span></a>
+      <p class="email-line"><span class="addr-txt" id="emailAddr"></span><button type="button" class="copy-btn" id="copyBtn"></button></p>
+    </section>
+
+    <section class="lt-sec" data-section="building" id="sBuilding" hidden>
+      <h2 id="bldgTitle"></h2>
+      <div class="map" id="mapBox" hidden></div>
+      <table class="facts" id="facts" hidden><tbody id="factRows"></tbody></table>
+      <p class="facts-src" id="factsSrc" hidden></p>
     </section>
 
     <section class="lt-sec" data-section="how" id="sHow">
@@ -240,34 +273,60 @@
   // ═══ WORDING AND SETTINGS — edit here ═══════════════════════════════════════════════════════
   // {street} {city} {year} {month} {number} are filled in. **double stars** = bold.
   var T = {
-    headline:        "Hi, I'm Ryan. I wrote to you about this building.",
-    headlineGeneral: "Hi, I'm Ryan. I wrote to you about your building.",
-    introYear:       "You've owned it since {year}. ",
-    intro:           "Here's a one-minute video on who I am and how I buy.",
+    headline:        "Hi, I'm Ryan. I'm the one who wrote to you about your building on {streetName}.",
+    headlineGeneral: "Hi, I'm Ryan. I'm the one who wrote to you about your building.",
+    intro:           "Before we talk, here's one minute on who I am and how I buy.",
     photoSource:     "From Google Street View",
     videoTitle:      "Who I am and how I buy",
     videoLabel:      "About 1 minute",
     call:            "Call Ryan",
     text:            "Text Ryan",
+    email:           "Email Ryan",
+    emailSubject:    "About {street}",
+    emailSubjectGeneral: "About my building",
+    copy:            "Copy",
+    copied:          "Copied",
     textBodyGeneral: "Hi Ryan, I got your letter.",
+    factsSource:     "Source: county records",
+    factLot:         "Lot size",
+    factBuilding:    "Building size",
+    factYear:        "Year built",
+    factUnits:       "Units",
+    factStories:     "Stories",
     howTitle:        "How it works",
     how: [
-      "**We talk for ten minutes.** You tell me about the building.",
-      "**I see it once.** No agents or inspectors, and your tenants aren't disturbed.",
-      "**I pay cash.** We close in 21 days, or later if that suits you.",
+      "**We talk.** Call or text me about your building: the rents, its condition and what you'd like to get for it.",
+      "**You get an as-is offer,** usually within a day. No obligation.",
+      "**I see it once.** Once we're in contract, I walk the building one time. Your tenants aren't disturbed.",
+      "**We close in 15 days,** cash, or later if that suits you.",
     ],
-    optTitle:        "Or just tap one",
-    optNumber:       "I'd like a number for my building",
-    optCurious:      "Not selling, but curious what it's worth",
-    numberLead:      "Tell me the rents and I'll get you a cash number within 24 hours.",
-    curiousLead:     "Leave your number and I'll call you with what buildings like yours are selling for.",
-    phoneLabel:      "Your phone number",
-    rentsLabel:      "Rents for each unit (rough is fine)",
-    noteLabel:       "Anything else? (optional)",
+    optTitle:        "Rather not call? Just tap one.",
+    optNumber:       "I'd like an offer on my building",
+    optCurious:      "Not selling, just curious what it's worth?",
+    numberLead:      "Send me the rents and anything else you think is helpful, and I'll have a cash offer to you within 24 hours.",
+    curiousLead:     "Leave your name and a phone or email, and within a few days I'll send you what buildings like yours are selling for.",
+    nameLabel:       "Your name",
+    phoneLabel:      "Phone",
+    emailLabel:      "Email",
+    contactHint:     "A phone or an email, whichever you prefer.",
+    buildingLabel:   "Which building?",
+    detailsLabel:    "Rents, condition, vacancies, anything that helps",
+    priceLabel:      "Price you have in mind",
+    timingLabel:     "When would you like to sell?",
+    timingChoices:   [["now", "Now"], ["6m", "In the next 6 months"], ["exploring", "Just exploring"]],
+    bestTimeLabel:   "Best time to reach you",
+    ownerLabel:      "Are you the owner?",
+    ownerChoices:    [["owner", "Owner"], ["family", "Family of the owner"], ["manager", "Manager"]],
+    optional:        "(optional)",
     send:            "Send to Ryan",
-    sending:         "Sending…",
-    phoneError:      "Please enter a 10-digit phone number.",
-    sent:            "**Sent. Thank you.** I'll call you within a day.",
+    nameError:       "Please enter your name.",
+    contactError:    "Please enter a phone number or an email.",
+    phoneError:      "Please check the phone number (10 digits).",
+    emailError:      "Please check the email address.",
+    sentNumber:      "**Got it, {first}. Thank you.** You'll have my cash offer within 24 hours.",
+    sentCurious:     "**Got it, {first}. Thank you.** Within a few days I'll send you what buildings like yours are selling for.",
+    sentMoreEmail:   "Forgot something? Just reply to my email, or text me at {number}.",
+    sentMoreText:    "Forgot something? Just text me at {number}.",
     laterQ:          "Not ready yet? Check back with me in:",
     chips:           [["6m", "6 months", 6], ["1y", "1 year", 12], ["2y", "2 years", 24]],
     laterThanks:     "**Got it. Thank you.** I'll check back with you in {month}. If anything changes before then, my number is {number}.",
@@ -280,26 +339,30 @@
     optoutAskGeneral:"Take your building off my list?",
     optoutYes:       "Yes, take me off",
     optoutNo:        "Never mind",
-    optoutDone:      "**Done.** You won't get any more letters from me about {street}. I'm sorry for the bother.",
-    optoutDoneGeneral:"**Done.** You won't get any more letters from me about your building. I'm sorry for the bother.",
+    optoutDone:      "**Done. You're off my list for good.** You won't get any more letters from me about {street}. I'm sorry for the bother.",
+    optoutDoneGeneral:"**Done. You're off my list for good.** You won't get any more letters from me about your building. I'm sorry for the bother.",
     optoutSmsBody:   "Please take me off your mailing list. My building's address is: ",
     optedOutNumber:  "If you ever want to reach me: {number}",
     legal:           "LRG Homes, LLC · LRGHomes.com",
     privacy:         "Privacy",
   };
-  // Reviews: word-for-word from reviews.html (the two shortest of the three). Long ones are cut at a sentence end.
+  // Reviews: word-for-word from reviews.html, strongest first (Ryan 12-4: Bill D., then Rob & Diana Derrey).
+  // Long ones are cut at a sentence end.
   var REVIEWS = [
     { text: "Ryan Larocca of LRG Homes purchased my home in San Jose. In my experience Ryan was straight forward and honest. He did not play games. We agreed on a fast, as-is transaction and Ryan executed his side smoothly and as agreed. …", who: "Bill D.", when: "March 2026" },
+    { text: "We sold an estate home in San Jose to LRG Homes that needed some updating and remodeling. Once we negotiated the price, Ryan moved quickly to complete the inspection. Amanda promptly emailed us the DocuSign purchase offer and set up escrow with Chicago Title. Ryan communicated almost weekly to keep us informed of the closing timing. He was certainly professional and personable to work with. We are from out of state, and would recommend using and trusting Ryan and his team with LRG Homes, LLC.", who: "Rob & Diana Derrey", when: "October 2026" },
     { text: "Ryan helped our family with the sale of two of our investment properties. We had inherited some homes through our family trust and Ryan was able to step in and help us sell the properties. …", who: "Cynthia Riddle", when: "Los Gatos & San Jose" },
   ];
   var CFG = {
     campaign:     'mf-jan-2027',                 // letter_campaign sent to Google
     callNumber:   '+16506803671',                // used when the page data can't be loaded
     callDisplay:  '(650) 680-3671',
+    email:        'ryansvj@lrghomes.com',        // used when the page data can't be loaded (letter B's address)
+    formMinMs:    3000,                          // the server drops a form sent faster than this (spam)
     video:        { id: 'letter-jan27', src: '/assets/videos/got-a-letter-safe.mp4?v=2', src_small: null, poster: '/assets/images/got-a-letter-poster.jpg' },
     apiTimeoutMs: 6000,
     PRIVACY_URL:  null,                          // set to '/privacy' (or similar) to show a privacy link in the footer
-    pageVersion:  'letter-2026-12-04.2',
+    pageVersion:  'letter-2026-12-04.3',
   };
   // ═══════════════════════════════════════════════════════════════════════════════════════════
 
@@ -337,11 +400,22 @@
     var p = (D && D.property) || {};
     var city = [p.city, [p.state, p.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
     return {
-      street: p.address || '', city: city,
-      year: D && D.owned_since ? D.owned_since : '',
+      street: p.address || '', city: city, streetName: streetName(p.address),
       number: (D && D.call_display) || CFG.callDisplay,
     };
   }
+  // "123 Ramona St" → "Ramona Street" (the headline talks like a person; the address block keeps the number).
+  var SUFFIX = { st: 'Street', ave: 'Avenue', av: 'Avenue', dr: 'Drive', rd: 'Road', blvd: 'Boulevard', ct: 'Court', ln: 'Lane', pl: 'Place',
+    cir: 'Circle', ter: 'Terrace', pkwy: 'Parkway', hwy: 'Highway', sq: 'Square', trl: 'Trail', aly: 'Alley', expy: 'Expressway' };
+  function streetName(a) {
+    var s = String(a || '').split(',')[0].replace(/\s+(apt|unit|ste|#)\s*\S*$/i, '').trim();
+    s = s.replace(/^\d+[A-Za-z]?(-\d+[A-Za-z]?)?\s+/, '').trim();
+    if (!s) return '';
+    var w = s.split(/\s+/), last = w[w.length - 1].replace(/\.$/, '').toLowerCase();
+    if (w.length > 1 && SUFFIX[last]) w[w.length - 1] = SUFFIX[last];
+    return w.join(' ');
+  }
+  function emailAddr() { return (D && D.email) || CFG.email; }
   function callNumber() { return (D && D.call_number) || CFG.callNumber; }
   function textNumber() { return (D && (D.text_number || D.call_number)) || CFG.callNumber; }
   function hasAddr() { return !!(D && D.property && D.property.address); }
@@ -361,8 +435,8 @@
       } else showAddr();
     }
     function showAddr() { setText('addrStreet', v.street); setText('addrCity', v.city); $('addr').hidden = false; }
-    setText('headline', hasAddr() ? T.headline : T.headlineGeneral);
-    setText('intro', (v.year && hasAddr() ? fill(T.introYear, v) : '') + T.intro);
+    setText('headline', hasAddr() && v.streetName ? fill(T.headline, v) : T.headlineGeneral);
+    setText('intro', T.intro);
   }
 
   function renderVideo() {
@@ -385,6 +459,63 @@
     $('callBtn').href = 'tel:' + callNumber();
     $('textBtn').href = smsHref(textNumber(), (D && D.text_body) || T.textBodyGeneral);
     setText('callLabel', T.call); setText('textLabel', T.text); setText('ctaNum', v.number);
+    var subject = hasAddr() ? fill(T.emailSubject, v) : T.emailSubjectGeneral;
+    $('emailBtn').href = 'mailto:' + emailAddr() + '?subject=' + encodeURIComponent(subject);
+    setText('emailLabel', T.email); setText('emailAddr', emailAddr()); setText('copyBtn', T.copy);
+  }
+
+  // Copy the address: the mail app may not be set up (Gmail in a browser), so they can paste it anywhere.
+  function copyEmail() {
+    var addr = emailAddr(), btn = $('copyBtn');
+    function done() { setText('copyBtn', T.copied); setTimeout(function () { setText('copyBtn', T.copy); }, 2000); }
+    track('copy_email', {}, true);
+    g('letter_tap', { what: 'copy_email' });
+    try {
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(addr).then(done, fallback); return; }
+    } catch (e) {}
+    fallback();
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = addr; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, addr.length);
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      } catch (e) {
+        // Last resort: select the address on the page so a long-press copies it.
+        try { var r = document.createRange(); r.selectNodeContents($('emailAddr')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e2) {}
+      }
+    }
+  }
+
+  // The building: a plain Google map with their building pinned (no key) and the county-record facts under it.
+  function fmtNum(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function renderBuilding() {
+    var sec = $('sBuilding');
+    if (!hasAddr()) { sec.hidden = true; return; }
+    var v = vals(), p = D.property;
+    setText('bldgTitle', v.street);
+    var q = [p.address, p.city, ['CA', p.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+    var box = $('mapBox');
+    if (!box.firstChild) {
+      var f = document.createElement('iframe');
+      f.title = 'Map of ' + v.street;
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer';
+      f.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=17&output=embed';
+      box.appendChild(f);
+    }
+    box.hidden = false;
+    var fx = D.facts || {}, rows = [];
+    if (fx.lot_sqft) rows.push([T.factLot, fmtNum(fx.lot_sqft) + ' sq ft']);
+    if (fx.building_sqft) rows.push([T.factBuilding, fmtNum(fx.building_sqft) + ' sq ft']);
+    if (fx.year_built) rows.push([T.factYear, String(fx.year_built)]);
+    if (fx.units) rows.push([T.factUnits, String(fx.units)]);
+    if (fx.stories) rows.push([T.factStories, String(fx.stories)]);
+    $('factRows').innerHTML = rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    $('facts').hidden = !rows.length;
+    setText('factsSrc', T.factsSource);
+    $('factsSrc').hidden = !rows.length;
+    sec.hidden = false;
   }
 
   function renderHow() {
@@ -392,11 +523,45 @@
     $('howList').innerHTML = T.how.map(function (s) { return '<li><span>' + rich(s) + '</span></li>'; }).join('');
   }
 
-  // Options: two rows that open a small form in place, then three "check back" chips.
+  // Options: the offer (a big row) and "just curious" (a small link), each opening its own form in place,
+  // then three "check back" chips. Name + a phone OR an email are required. The hidden trap box and the
+  // time since the form opened go to the server, which drops spam (Mission Control lib/scan parseLetterForm).
   var forms = {
-    number:  { label: T.optNumber, lead: T.numberLead, note: T.rentsLabel, multiline: true, open: false, sent: false, openedAt: 0 },
-    curious: { label: T.optCurious, lead: T.curiousLead, note: T.noteLabel, multiline: false, open: false, sent: false, openedAt: 0 },
+    number:  { label: T.optNumber, lead: T.numberLead, full: true, cls: 'row-btn', open: false, sent: false, openedAt: 0 },
+    curious: { label: T.optCurious, lead: T.curiousLead, full: false, cls: 'row-link', open: false, sent: false, openedAt: 0 },
   };
+  var LIM = { name: 80, email: 120, building: 160, details: 1000, price: 60, best_time: 80 };
+  function field(k, id, label, input, optional) {
+    return '<div class="form-group"><label for="' + id + '-' + k + '">' + esc(label) + (optional ? ' <span class="opt">' + esc(T.optional) + '</span>' : '') + '</label>' + input + '</div>';
+  }
+  function picker(k, name, label, choices) {
+    return '<div class="pick" data-pick="' + name + '"><span>' + esc(label) + ' <span class="opt">' + esc(T.optional) + '</span></span><div class="chips">' +
+      choices.map(function (c) { return '<button type="button" class="chip" aria-pressed="false" data-val="' + esc(c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') +
+      '</div></div>';
+  }
+  function formHtml(k, f) {
+    var v = vals();
+    var bldg = hasAddr() ? [v.street, D.property.city].filter(Boolean).join(', ') : '';
+    var h = '<p class="lead">' + esc(f.lead) + '</p>' +
+      field(k, 'nm', T.nameLabel, '<input id="nm-' + k + '" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="' + LIM.name + '" />') +
+      '<p class="err" id="enm-' + k + '" hidden>' + esc(T.nameError) + '</p>' +
+      field(k, 'ph', T.phoneLabel, '<input id="ph-' + k + '" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" />') +
+      field(k, 'em', T.emailLabel, '<input id="em-' + k + '" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="' + LIM.email + '" />') +
+      '<p class="hint">' + esc(T.contactHint) + '</p>' +
+      '<p class="err" id="ect-' + k + '" hidden></p>' +
+      field(k, 'bd', T.buildingLabel, '<input id="bd-' + k + '" name="building" type="text" autocomplete="off" maxlength="' + LIM.building + '" value="' + esc(bldg) + '" />', true) +
+      field(k, 'dt', T.detailsLabel, '<textarea id="dt-' + k + '" name="details" rows="3" maxlength="' + LIM.details + '"></textarea>', true);
+    if (f.full) {
+      h += field(k, 'pr', T.priceLabel, '<input id="pr-' + k + '" name="price" type="text" inputmode="text" autocomplete="off" maxlength="' + LIM.price + '" />', true) +
+        picker(k, 'timing', T.timingLabel, T.timingChoices) +
+        field(k, 'bt', T.bestTimeLabel, '<input id="bt-' + k + '" name="best_time" type="text" autocomplete="off" maxlength="' + LIM.best_time + '" />', true) +
+        picker(k, 'owner', T.ownerLabel, T.ownerChoices);
+    }
+    // The trap: hidden from people (and from screen readers), filled by bots.
+    h += '<div class="trap" aria-hidden="true"><label for="hp-' + k + '">Leave this empty</label><input id="hp-' + k + '" name="company_site" type="text" tabindex="-1" autocomplete="off" /></div>' +
+      '<button type="submit" class="btn-submit">' + esc(T.send) + '</button>';
+    return h;
+  }
   function renderOptions() {
     setText('optTitle', T.optTitle);
     var rows = $('rows');
@@ -406,17 +571,10 @@
       var wrap = document.createElement('div');
       wrap.id = 'opt-' + k;
       wrap.innerHTML =
-        '<button type="button" class="row-btn" aria-expanded="false" aria-controls="form-' + k + '">' + esc(f.label) + '</button>' +
-        '<form class="opt-form" id="form-' + k + '" novalidate hidden>' +
-          '<p class="lead">' + esc(f.lead) + '</p>' +
-          '<div class="form-group"><label for="ph-' + k + '">' + esc(T.phoneLabel) + '</label><input id="ph-' + k + '" name="phone" type="tel" inputmode="tel" autocomplete="tel" /></div>' +
-          '<p class="err" id="err-' + k + '" hidden>' + esc(T.phoneError) + '</p>' +
-          '<div class="form-group"><label for="nt-' + k + '">' + esc(f.note) + '</label>' +
-            (f.multiline ? '<textarea id="nt-' + k + '" name="note" rows="3"></textarea>' : '<input id="nt-' + k + '" name="note" type="text" />') + '</div>' +
-          '<button type="submit" class="btn-submit">' + esc(T.send) + '</button>' +
-        '</form>';
+        '<button type="button" class="' + f.cls + '" aria-expanded="false" aria-controls="form-' + k + '">' + esc(f.label) + '</button>' +
+        '<form class="opt-form" id="form-' + k + '" novalidate hidden>' + formHtml(k, f) + '</form>';
       rows.appendChild(wrap);
-      var btn = wrap.querySelector('.row-btn'), form = wrap.querySelector('form');
+      var btn = wrap.querySelector('button'), form = wrap.querySelector('form');
       btn.addEventListener('click', function () {
         track('tap_option', { option: k });
         g('letter_tap', { what: k });
@@ -426,16 +584,30 @@
           setOpen(k, true);
           if (!f.openedAt) f.openedAt = Date.now();
           track('form_open', { option: k });
-          var ph = $('ph-' + k); try { ph.focus({ preventScroll: true }); } catch (e) {}
+          var nm = $('nm-' + k); try { nm.focus({ preventScroll: true }); } catch (e) {}
         }
+      });
+      Array.prototype.forEach.call(form.querySelectorAll('.pick'), function (pk) {
+        pk.addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('.chip'); if (!b) return;
+          var on = b.getAttribute('aria-pressed') !== 'true';
+          Array.prototype.forEach.call(pk.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
       });
       form.addEventListener('submit', function (e) { e.preventDefault(); submit(k); });
     });
     renderLater(null);
   }
+  // When the owner's data arrives after the forms were drawn, fill the building box (unless they typed in it).
+  function fillBuilding() {
+    if (!hasAddr()) return;
+    var v = vals(), bldg = [v.street, D.property.city].filter(Boolean).join(', ');
+    Object.keys(forms).forEach(function (k) { var el = $('bd-' + k); if (el && !el.value) el.value = bldg; });
+  }
   function setOpen(k, on) {
     var wrap = $('opt-' + k); if (!wrap) return;
-    var form = wrap.querySelector('form'), btn = wrap.querySelector('.row-btn');
+    var form = wrap.querySelector('form'), btn = wrap.querySelector('button');
     if (!form || !btn) return;
     form.hidden = !on; btn.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
@@ -444,30 +616,66 @@
     if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
     return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) ? '+1' + d : null;
   }
+  function emailOk(s) { return /^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[A-Za-z]{2,}$/.test(s); }
+  function val(id, max) { var el = $(id); return el ? String(el.value || '').trim().slice(0, max) : ''; }
+  function picked(k, name) {
+    var b = document.querySelector('#form-' + k + ' [data-pick="' + name + '"] .chip[aria-pressed="true"]');
+    return b ? b.getAttribute('data-val') : '';
+  }
+  function showErr(id, msg, focusId) {
+    var el = $(id); if (!el) return;
+    if (msg) { el.textContent = msg; el.hidden = false; if (focusId) { try { $(focusId).setAttribute('aria-invalid', 'true'); $(focusId).focus(); } catch (e) {} } }
+    else el.hidden = true;
+  }
   function submit(k) {
     var f = forms[k];
-    var phEl = $('ph-' + k), ntEl = $('nt-' + k), err = $('err-' + k);
-    var phone = phoneE164(phEl.value);
-    if (!phone) { err.hidden = false; phEl.setAttribute('aria-invalid', 'true'); try { phEl.focus(); } catch (e) {} return; }   // keep what they typed
-    err.hidden = true; phEl.removeAttribute('aria-invalid');
-    var note = String(ntEl.value || '').trim().slice(0, 1500);
-    track('form_submit', { option: k, phone: phone, note: note }, true);
+    if (f.sent) return;
+    ['nm-', 'ph-', 'em-'].forEach(function (p) { var el = $(p + k); if (el) el.removeAttribute('aria-invalid'); });
+    var name = val('nm-' + k, LIM.name);
+    var rawPhone = val('ph-' + k, 30), rawEmail = val('em-' + k, LIM.email).toLowerCase();
+    var phone = rawPhone ? phoneE164(rawPhone) : null;
+    var email = rawEmail && emailOk(rawEmail) ? rawEmail : null;
+    showErr('enm-' + k, name ? '' : T.nameError, name ? null : 'nm-' + k);
+    if (!name) return;
+    if (!rawPhone && !rawEmail) { showErr('ect-' + k, T.contactError, 'ph-' + k); return; }
+    if (rawPhone && !phone && !email) { showErr('ect-' + k, T.phoneError, 'ph-' + k); return; }
+    if (rawEmail && !email && !phone) { showErr('ect-' + k, T.emailError, 'em-' + k); return; }
+    showErr('ect-' + k, '');
+    var detail = {
+      option: k, name: name, phone: phone || '', email: email || '',
+      building: val('bd-' + k, LIM.building), details: val('dt-' + k, LIM.details),
+      hp: val('hp-' + k, 200), elapsed_ms: Date.now() - (f.openedAt || startedAt),
+    };
+    if (f.full) {
+      detail.price = val('pr-' + k, LIM.price);
+      detail.timing = picked(k, 'timing');
+      detail.best_time = val('bt-' + k, LIM.best_time);
+      detail.owner = picked(k, 'owner');
+    }
+    track('form_submit', detail, true);
     g('letter_form', { what: k });
-    if (!D || !code) backupLead(k, phone, note, f);
+    if (!D || !code) backupLead(k, detail);
     f.sent = true;
-    var wrap = $('opt-' + k);
-    wrap.innerHTML = '<div class="thanks" role="status">' + rich(T.sent) + '</div>';
+    var first = name.split(/\s+/)[0];
+    var v = { first: first.charAt(0).toUpperCase() + first.slice(1), number: vals().number };
+    $('opt-' + k).innerHTML = '<div class="thanks" role="status">' + rich(k === 'curious' ? T.sentCurious : T.sentNumber, v) +
+      ' ' + esc(fill(email ? T.sentMoreEmail : T.sentMoreText, v)) + '</div>';
   }
   // When the page data could not be loaded (unknown code or Mission Control down) the event above may go nowhere,
   // so the request also goes through the site's regular contact form endpoint, which has its own fallback.
-  function backupLead(k, phone, note, f) {
+  function backupLead(k, d) {
     try {
-      var v = vals();
+      var lines = [k === 'number' ? 'Letter page: wants a cash offer' : 'Letter page: curious what it is worth', 'code ' + (code || rawCode || 'none')];
+      if (d.building) lines.push('Building: ' + d.building);
+      if (d.owner) lines.push('Owner? ' + d.owner);
+      if (d.price) lines.push('Price in mind: ' + d.price);
+      if (d.timing) lines.push('When: ' + d.timing);
+      if (d.best_time) lines.push('Best time: ' + d.best_time);
+      if (d.details) lines.push('Details: ' + d.details);
       var body = {
-        fullName: 'Letter QR visitor', phone: phone, address: v.street,
-        about: 'sell', smsConsent: false,
-        message: 'Letter page (' + (k === 'number' ? 'wants a cash number' : 'curious what it is worth') + ', code ' + (code || rawCode || 'none') + '). ' + note,
-        _t: Math.max(3000, Date.now() - (f.openedAt || startedAt)), fax_number: '',
+        fullName: d.name, phone: d.phone, email: d.email, address: d.building || vals().street,
+        about: 'sell', smsConsent: false, message: lines.join('\n'),
+        _t: d.elapsed_ms, fax_number: d.hp,
       };
       fetch('/api/submit-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () {});
     } catch (e) {}
@@ -564,7 +772,7 @@
   function renderStatic() { renderHow(); renderOptions(); renderReviews(); renderOptout(); }
   function renderData() {
     if (D && D.opted_out === true) { renderOptedOut(); return; }
-    renderTop(); renderVideo(); renderContact(); renderNearby();
+    renderTop(); renderVideo(); renderContact(); renderBuilding(); renderNearby(); fillBuilding();
     try { if (window.LRGT) window.LRGT.watchSections(document); } catch (e) {}
   }
 
@@ -578,11 +786,13 @@
   // ─── Taps that leave the page: record them first (sendBeacon), never block the tel:/sms: navigation ───
   $('callBtn').addEventListener('click', function () { track('tap_call', { number: callNumber() }, true); g('letter_tap', { what: 'call' }); });
   $('textBtn').addEventListener('click', function () { track('tap_text', { number: textNumber() }, true); g('letter_tap', { what: 'text' }); });
+  $('emailBtn').addEventListener('click', function () { track('tap_email', {}, true); g('letter_tap', { what: 'email' }); });
+  $('copyBtn').addEventListener('click', copyEmail);
   // Other links on the page (top bar, "See all reviews").
   document.addEventListener('click', function (e) {
     try {
       var a = e.target.closest && e.target.closest('a[href]');
-      if (!a || a.id === 'callBtn' || a.id === 'textBtn' || a.id === 'optedCall' || a.classList.contains('video-slot')) return;
+      if (!a || a.id === 'callBtn' || a.id === 'textBtn' || a.id === 'emailBtn' || a.id === 'optedCall' || a.classList.contains('video-slot')) return;
       track('link_click', { href: a.href, text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80) }, true);
     } catch (err) {}
   }, true);

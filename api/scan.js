@@ -65,7 +65,8 @@ function decode(v) {
 function cleanEvent(e) {
   if (!e || typeof e !== 'object' || typeof e.event !== 'string' || !EVENT_RE.test(e.event)) return null;
   let detail = e.detail && typeof e.detail === 'object' && !Array.isArray(e.detail) ? e.detail : {};
-  try { if (JSON.stringify(detail).length > 2000) detail = { truncated: true }; } catch (err) { detail = {}; }
+  // 3,800: the letter form (name, contact, building, a 1,000-character box …) fits; Mission Control caps at 4 KB.
+  try { if (JSON.stringify(detail).length > 3800) detail = { truncated: true }; } catch (err) { detail = {}; }
   const ts = Number(e.ts);
   return {
     event: e.event,

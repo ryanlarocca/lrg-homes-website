@@ -143,7 +143,8 @@ async function logToSupabase({ fullName, email, phone, address, about, message, 
   }
 
   const normalizedPhone = normalizePhone(phone);
-  if (!normalizedPhone) {
+  // A phone, or (letter page, 2026-12-04) an email alone.
+  if (!normalizedPhone && !email) {
     console.warn(`[submit-lead] Invalid phone for Supabase: ${phone}`);
     return false;
   }
@@ -166,7 +167,7 @@ async function logToSupabase({ fullName, email, phone, address, about, message, 
     sms_consent: smsConsent,
     // Mission Control's 5-minute sweep picks this up and runs the call
     // reminders even though its intake route never saw the lead.
-    website_ladder: about === 'sell' ? 'calling' : null,
+    website_ladder: about === 'sell' && normalizedPhone ? 'calling' : null,
     message: [`[Website form · ${ABOUT_LABELS[about] || about}]`, message].filter(Boolean).join(' '),
   };
   try {
@@ -260,8 +261,11 @@ module.exports = async function handler(req, res) {
   if (!fullName) {
     return res.status(400).json({ error: 'Name is required' });
   }
-  if (!phone || typeof phone !== 'string' || !phone.trim()) {
-    return res.status(400).json({ error: 'phone is required' });
+  // A phone, or an email alone (the letter page's form takes either, 2026-12-04).
+  const hasPhone = typeof phone === 'string' && phone.trim() !== '';
+  const hasEmail = typeof email === 'string' && /^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[A-Za-z]{2,}$/.test(email.trim());
+  if (!hasPhone && !hasEmail) {
+    return res.status(400).json({ error: 'phone or email is required' });
   }
 
   // Bot defense — honeypot + timing. Return 200 so bots think it worked.
@@ -273,7 +277,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ success: true, message: 'Lead received' });
   }
 
-  const cleanPhone = phone.trim();
+  const cleanPhone = hasPhone ? phone.trim() : '';
   const cleanEmail = email ? email.trim() : '';
 
   // ── 1. Mission Control (alert, texts, email, call reminders) + Sheets ────
@@ -322,7 +326,7 @@ module.exports = async function handler(req, res) {
       '+14085006293',
       [
         `⚠️ WEBSITE LEAD — Mission Control didn't respond, call them yourself`,
-        `${fullName} · ${cleanPhone}`,
+        `${fullName} · ${cleanPhone || cleanEmail}`,
         cleanAddress || null,
         message ? `"${message.slice(0, 200)}"` : null,
         `Saved to CRMS: ${supabase ? 'yes' : 'NO'}`,
