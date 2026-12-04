@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ryan LaRocca · LRG Homes</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- Nothing about this page's address (/q/<code>) is sent to other sites, Google included. -->
+  <meta name="referrer" content="same-origin" />
+  <meta name="theme-color" content="#f7f4ee" />
+  <!-- Every path on this page is absolute: it is served at /q/<code>, where relative paths would break. -->
+  <script src="/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- Google tag (gtag.js): same tag as every other page. On this page Google is told the address is /q/ only,
+       never the code, and gets only the letter_* events below (no code, address, phone or anything personal). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11434036654"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('set', { page_location: location.origin + '/q/', page_path: '/q/', page_title: 'Letter', page_referrer: '' });
+    gtag('config', 'AW-11434036654', { page_location: location.origin + '/q/', page_path: '/q/', page_title: 'Letter', page_referrer: '' });
+  </script>
+
+  <script>window.LRG_LETTER = true;</script>
+  <script src="/track.js" defer></script>
+
+  <style>
+    /* Letter page (/q/<code>). Phone first: one column, big tap targets. Colours and type are the site's tokens. */
+    .lt { max-width: 600px; margin: 0 auto; padding: 0 18px; }
+    .lt-bar { position: sticky; top: 0; z-index: 50; background: var(--nav-bg); -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--line); }
+    .lt-bar .lt { display: flex; justify-content: space-between; align-items: center; height: 54px; }
+    .lt-bar .name { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+    .lt-bar a { font-size: .92rem; font-weight: 600; color: var(--accent); padding: 8px 0 8px 12px; }
+
+    .lt-sec { padding: 22px 0; }
+    .lt-sec + .lt-sec { border-top: 1px solid var(--line); }
+    .lt-sec.flush { border-top: 0; padding-top: 0; }
+    .lt h2 { font-size: 1.45rem; margin-bottom: 14px; }
+
+    .bldg { position: relative; margin: 18px 0 0; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--bg-3); box-shadow: var(--card-shadow); }
+    .bldg img { width: 100%; height: 100%; object-fit: cover; }
+    .bldg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,15,0) 50%, rgba(20,18,15,.72) 100%); pointer-events: none; }
+    .bldg figcaption { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; color: #fff; }
+    .bldg figcaption strong { display: block; font-weight: 600; font-size: 1.02rem; line-height: 1.25; }
+    .bldg figcaption span { font-size: .85rem; opacity: .85; }
+    .bldg .src { position: absolute; top: 10px; right: 10px; z-index: 1; font-size: .7rem; color: #fff; background: rgba(20,18,15,.55); padding: 3px 8px; border-radius: 999px; }
+    .addr { margin-top: 20px; padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); background: var(--bg-2); }
+    .addr strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.3rem; color: var(--ink); line-height: 1.2; }
+    .addr span { color: var(--muted); font-size: .95rem; }
+
+    .lt h1 { font-size: clamp(1.75rem, 7vw, 2.4rem); margin: 22px 0 12px; }
+    .lt .intro { font-size: 1.08rem; color: var(--ink-2); }
+
+    .lt .video-slot { margin-top: 4px; }
+    .lt .video-slot .play { top: 46%; }
+    .vlabel { margin-top: 8px; font-size: .88rem; color: var(--muted); }
+
+    .cta2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cta2 .btn { justify-content: center; padding: 17px 10px; font-size: 1.05rem; width: 100%; }
+    .cta2 .btn svg { width: 20px; height: 20px; }
+    .cta-num { text-align: center; margin-top: 8px; font-size: .88rem; color: var(--muted); }
+
+    .how { display: grid; gap: 14px; counter-reset: h; }
+    .how li { display: flex; gap: 14px; align-items: flex-start; color: var(--ink-2); line-height: 1.5; }
+    .how li::before { counter-increment: h; content: counter(h); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--serif); font-weight: 600; display: flex; align-items: center; justify-content: center; margin-top: -1px; }
+    .how strong { color: var(--ink); }
+
+    .rows { display: grid; gap: 10px; }
+    .row-btn { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg-2); color: var(--ink); font-weight: 600; font-size: 1rem; line-height: 1.35; cursor: pointer; }
+    .row-btn::after { content: '›'; font-size: 1.5rem; line-height: 1; color: var(--accent); flex: none; transition: transform .2s; }
+    .row-btn[aria-expanded="true"] { border-color: var(--accent); }
+    .row-btn[aria-expanded="true"]::after { transform: rotate(90deg); }
+    .opt-form { padding: 16px 18px 6px; margin-top: -4px; border: 1.5px solid var(--accent); border-top: 0; border-radius: 0 0 12px 12px; background: var(--bg-2); }
+    .row-btn[aria-expanded="true"] { border-radius: 12px 12px 0 0; }
+    .opt-form p.lead { margin-bottom: 14px; color: var(--ink-2); }
+    .opt-form .err { color: #c0392b; font-size: .88rem; margin: -6px 0 10px; }
+    html[data-theme="night"] .opt-form .err { color: #ff8a73; }
+    .opt-form .btn-submit { margin: 0 0 12px; }
+    .thanks { padding: 14px 18px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); }
+    .thanks strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.2rem; margin-bottom: 2px; }
+    .later { margin-top: 22px; }
+    .later p { font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { flex: 1 1 0; min-width: 92px; padding: 13px 10px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--ink); font-weight: 600; font-size: .95rem; cursor: pointer; white-space: nowrap; }
+    .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .later .thanks { margin-bottom: 12px; }
+
+    .rating { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--ink-2); font-weight: 600; }
+    .rating .stars { font-size: 1.1rem; }
+    .lt .review { margin-bottom: 12px; padding: 20px; }
+    .lt .review blockquote { margin-bottom: 12px; }
+    .lt .more { color: var(--accent); font-weight: 600; }
+
+    .nearby { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); box-shadow: var(--card-shadow); }
+    .nearby img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--bg-3); }
+    .nearby div { padding: 14px 18px 16px; }
+    .nearby strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.2rem; color: var(--ink); }
+
+    .lt-foot { padding: 26px 0 40px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); text-align: center; }
+    .linkish { background: none; border: 0; padding: 8px 4px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: .92rem; }
+    .confirm { margin: 6px auto 0; max-width: 420px; }
+    .confirm p { color: var(--ink); font-weight: 600; margin-bottom: 12px; }
+    .confirm .btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .confirm .btn { padding: 12px 18px; font-size: .95rem; }
+    .done { text-align: left; margin: 4px 0 16px; }
+    .lt-foot .legal { margin-top: 18px; }
+    .lt-foot .legal a { color: var(--muted); }
+    .lt-debug { font: 11px/1.5 ui-monospace, Menlo, monospace; color: #999; text-align: center; padding: 0 0 120px; word-break: break-all; }
+
+    .optedout { padding: 40px 0 60px; }
+    .optedout .thanks { margin-bottom: 18px; }
+
+    @media (min-width: 900px) {
+      .lt { max-width: 640px; }
+      .lt-sec { padding: 30px 0; }
+      .lt h1 { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+
+<header class="lt-bar">
+  <div class="lt"><span class="name">Ryan LaRocca</span><a href="/">LRG Homes</a></div>
+</header>
+
+<main id="page">
+  <div class="lt">
+    <section class="lt-sec flush" data-section="top" id="sTop">
+      <figure class="bldg" id="photo" hidden>
+        <img id="photoImg" alt="" loading="lazy" decoding="async" />
+        <span class="src" id="photoSrc"></span>
+        <figcaption><strong id="photoStreet"></strong><span id="photoCity"></span></figcaption>
+      </figure>
+      <div class="addr" id="addr" hidden><strong id="addrStreet"></strong><span id="addrCity"></span></div>
+      <h1 id="headline"></h1>
+      <p class="intro" id="intro"></p>
+    </section>
+
+    <section class="lt-sec flush" data-section="video" id="sVideo">
+      <a class="video-slot" id="video" href="#" data-video="/assets/videos/got-a-letter-safe.mp4?v=2" data-poster="/assets/images/got-a-letter-poster.jpg" data-video-id="letter-jan27" aria-label="Play the video">
+        <img id="videoPoster" src="/assets/images/got-a-letter-poster.jpg" alt="" />
+        <span class="play"><svg><use href="#i-play"/></svg></span>
+        <span class="caption"><span><strong id="videoTitle"></strong></span></span>
+      </a>
+      <p class="vlabel" id="videoLabel"></p>
+    </section>
+
+    <section class="lt-sec" data-section="contact" id="sContact">
+      <div class="cta2">
+        <a class="btn btn-primary" id="callBtn" href="tel:+16506803671"><svg><use href="#i-phone"/></svg><span id="callLabel"></span></a>
+        <a class="btn btn-ghost" id="textBtn" href="sms:+16506803671"><svg><use href="#i-chat"/></svg><span id="textLabel"></span></a>
+      </div>
+      <p class="cta-num" id="ctaNum"></p>
+    </section>
+
+    <section class="lt-sec" data-section="how" id="sHow">
+      <h2 id="howTitle"></h2>
+      <ol class="how" id="howList"></ol>
+    </section>
+
+    <section class="lt-sec" data-section="options" id="sOptions">
+      <h2 id="optTitle"></h2>
+      <div class="rows" id="rows"></div>
+      <div class="later" id="later">
+        <div id="laterThanks"></div>
+        <p id="laterQ"></p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </section>
+
+    <section class="lt-sec" data-section="reviews" id="sReviews">
+      <h2 id="revTitle"></h2>
+      <div class="rating"><span class="stars">★★★★★</span><span id="revRating"></span></div>
+      <div id="revList"></div>
+      <a class="more" href="/reviews" id="revMore"></a>
+    </section>
+
+    <section class="lt-sec" data-section="nearby" id="sNearby" hidden>
+      <h2 id="nearTitle"></h2>
+      <div class="nearby"><img id="nearImg" alt="" loading="lazy" decoding="async" /><div><strong id="nearHead"></strong><p id="nearLine"></p></div></div>
+    </section>
+  </div>
+
+  <footer class="lt-foot" data-section="optout" id="sOptout">
+    <div class="lt" id="optoutBox"></div>
+    <div class="lt legal" id="legal"></div>
+  </footer>
+</main>
+
+<div class="lt" id="optedOut" hidden>
+  <div class="optedout" id="optedOutBox"></div>
+</div>
+
+<div class="lt-debug" id="debugLine" hidden></div>
+
+<script src="/video.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ═══ WORDING AND SETTINGS — edit here ═══════════════════════════════════════════════════════
+  // {street} {city} {year} {month} {number} are filled in. **double stars** = bold.
+  var T = {
+    headline:        "Hi, I'm Ryan. I wrote to you about this building.",
+    headlineGeneral: "Hi, I'm Ryan. I wrote to you about your building.",
+    introYear:       "You've owned it since {year}. ",
+    intro:           "Here's a one-minute video on who I am and how I buy.",
+    photoSource:     "From Google Street View",
+    videoTitle:      "Who I am and how I buy",
+    videoLabel:      "About 1 minute",
+    call:            "Call Ryan",
+    text:            "Text Ryan",
+    textBodyGeneral: "Hi Ryan, I got your letter.",
+    howTitle:        "How it works",
+    how: [
+      "**We talk for ten minutes.** You tell me about the building.",
+      "**I see it once.** No agents or inspectors, and your tenants aren't disturbed.",
+      "**I pay cash.** We close in 21 days, or later if that suits you.",
+    ],
+    optTitle:        "Or just tap one",
+    optNumber:       "I'd like a number for my building",
+    optCurious:      "Not selling, but curious what it's worth",
+    numberLead:      "Tell me the rents and I'll get you a cash number within 24 hours.",
+    curiousLead:     "Leave your number and I'll call you with what buildings like yours are selling for.",
+    phoneLabel:      "Your phone number",
+    rentsLabel:      "Rents for each unit (rough is fine)",
+    noteLabel:       "Anything else? (optional)",
+    send:            "Send to Ryan",
+    sending:         "Sending…",
+    phoneError:      "Please enter a 10-digit phone number.",
+    sent:            "**Sent. Thank you.** I'll call you within a day.",
+    laterQ:          "Not ready yet? Check back with me in:",
+    chips:           [["6m", "6 months", 6], ["1y", "1 year", 12], ["2y", "2 years", 24]],
+    laterThanks:     "**Got it. Thank you.** I'll check back with you in {month}. If anything changes before then, my number is {number}.",
+    revTitle:        "What sellers say",
+    revRating:       "5.0 on Google",
+    revMore:         "See all reviews",
+    nearTitle:       "A building I bought near you",
+    optout:          "Take me off your list",
+    optoutAsk:       "Take {street} off your list?",
+    optoutAskGeneral:"Take your building off my list?",
+    optoutYes:       "Yes, take me off",
+    optoutNo:        "Never mind",
+    optoutDone:      "**Done.** You won't get any more letters from me about {street}. I'm sorry for the bother.",
+    optoutDoneGeneral:"**Done.** You won't get any more letters from me about your building. I'm sorry for the bother.",
+    optoutSmsBody:   "Please take me off your mailing list. My building's address is: ",
+    optedOutNumber:  "If you ever want to reach me: {number}",
+    legal:           "LRG Homes, LLC · LRGHomes.com",
+    privacy:         "Privacy",
+  };
+  // Reviews: word-for-word from reviews.html (the two shortest of the three). Long ones are cut at a sentence end.
+  var REVIEWS = [
+    { text: "Ryan Larocca of LRG Homes purchased my home in San Jose. In my experience Ryan was straight forward and honest. He did not play games. We agreed on a fast, as-is transaction and Ryan executed his side smoothly and as agreed.…", who: "Bill D.", when: "March 2026" },
+    { text: "Ryan helped our family with the sale of two of our investment properties. We had inherited some homes through our family trust and Ryan was able to step in and help us sell the properties.…", who: "Cynthia Riddle", when: "Los Gatos & San Jose" },
+  ];
+  var CFG = {
+    campaign:     'mf-jan-2027',                 // letter_campaign sent to Google
+    callNumber:   '+16506803671',                // used when the page data can't be loaded
+    callDisplay:  '(650) 680-3671',
+    video:        { id: 'letter-jan27', src: '/assets/videos/got-a-letter-safe.mp4?v=2', src_small: null, poster: '/assets/images/got-a-letter-poster.jpg' },
+    apiTimeoutMs: 6000,
+    PRIVACY_URL:  null,                          // set to '/privacy' (or similar) to show a privacy link in the footer
+    pageVersion:  'letter-2026-12-04.1',
+  };
+  // ═══════════════════════════════════════════════════════════════════════════════════════════
+
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var debug = params.get('debug') === '1';
+  var m = location.pathname.match(/^\/q\/([^\/?#]+)/i);
+  var rawCode = m ? decodeURIComponent(m[1]) : (params.get('code') || '');
+  var code = /^[A-Za-z0-9]{7}$/.test(rawCode) ? rawCode.toLowerCase() : null;
+  var D = null;                    // page data from /api/scan (null = general page)
+  var why = code ? 'loading' : 'no code in URL';
+  var prevLetter = null;
+  var startedAt = Date.now();
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fill(s, v) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return v && v[k] != null ? v[k] : ''; }); }
+  function rich(s, v) { return esc(fill(s, v)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+  function setText(id, s) { var el = $(id); if (el) el.textContent = s; }
+  function setRich(id, s, v) { var el = $(id); if (el) el.innerHTML = rich(s, v); }
+  function track(ev, detail, now) { try { if (window.LRGT) window.LRGT.track(ev, detail || {}, now); } catch (e) {} }
+  function g(name, extra) {
+    // Google gets campaign / version / test and one plain word or number. Never the code, address or a phone number.
+    try {
+      if (typeof window.gtag !== 'function') return;
+      var p = { letter_campaign: CFG.campaign, letter_version: (D && typeof D.version === 'string' ? D.version.slice(0, 8) : 'none'), letter_test: !!(D && D.test === true) };
+      if (extra) for (var k in extra) p[k] = extra[k];
+      window.gtag('event', name, p);
+    } catch (e) {}
+  }
+
+  function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  // iOS (8 and later) wants sms:<number>&body=…; Android and everything else want sms:<number>?body=…
+  function smsHref(num, body) { return 'sms:' + num + (body ? (isIOS() ? '&' : '?') + 'body=' + encodeURIComponent(body) : ''); }
+
+  function vals() {
+    var p = (D && D.property) || {};
+    var city = [p.city, [p.state, p.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+    return {
+      street: p.address || '', city: city,
+      year: D && D.owned_since ? D.owned_since : '',
+      number: (D && D.call_display) || CFG.callDisplay,
+    };
+  }
+  function callNumber() { return (D && D.call_number) || CFG.callNumber; }
+  function textNumber() { return (D && (D.text_number || D.call_number)) || CFG.callNumber; }
+  function hasAddr() { return !!(D && D.property && D.property.address); }
+
+  // ─── Render ──────────────────────────────────────────────────────────────────────────────
+  function renderTop() {
+    var v = vals();
+    $('photo').hidden = true; $('addr').hidden = true;
+    if (hasAddr()) {
+      if (D.has_photo && code) {
+        var img = $('photoImg');
+        img.onerror = function () { $('photo').hidden = true; showAddr(); };
+        img.src = '/api/scan?photo=1&code=' + encodeURIComponent(code);
+        setText('photoStreet', v.street); setText('photoCity', v.city); setText('photoSrc', T.photoSource);
+        img.alt = v.street;
+        $('photo').hidden = false;
+      } else showAddr();
+    }
+    function showAddr() { setText('addrStreet', v.street); setText('addrCity', v.city); $('addr').hidden = false; }
+    setText('headline', hasAddr() ? T.headline : T.headlineGeneral);
+    setText('intro', (v.year && hasAddr() ? fill(T.introYear, v) : '') + T.intro);
+  }
+
+  function renderVideo() {
+    var vd = (D && D.video && D.video.src) ? D.video : CFG.video;
+    var slot = $('video');
+    if (slot && slot.tagName === 'A') {     // not started yet (video.js swaps the slot for the player on tap)
+      slot.setAttribute('data-video', vd.src);
+      if (vd.src_small) slot.setAttribute('data-video-small', vd.src_small); else slot.removeAttribute('data-video-small');
+      slot.setAttribute('data-video-id', vd.id || CFG.video.id);
+      var poster = vd.poster || CFG.video.poster;
+      slot.setAttribute('data-poster', poster);
+      $('videoPoster').src = poster;
+    }
+    setText('videoTitle', T.videoTitle);
+    setText('videoLabel', (D && D.video && D.video.label) || T.videoLabel);
+  }
+
+  function renderContact() {
+    var v = vals();
+    $('callBtn').href = 'tel:' + callNumber();
+    $('textBtn').href = smsHref(textNumber(), (D && D.text_body) || T.textBodyGeneral);
+    setText('callLabel', T.call); setText('textLabel', T.text); setText('ctaNum', v.number);
+  }
+
+  function renderHow() {
+    setText('howTitle', T.howTitle);
+    $('howList').innerHTML = T.how.map(function (s) { return '<li><span>' + rich(s) + '</span></li>'; }).join('');
+  }
+
+  // Options: two rows that open a small form in place, then three "check back" chips.
+  var forms = {
+    number:  { label: T.optNumber, lead: T.numberLead, note: T.rentsLabel, multiline: true, open: false, sent: false, openedAt: 0 },
+    curious: { label: T.optCurious, lead: T.curiousLead, note: T.noteLabel, multiline: false, open: false, sent: false, openedAt: 0 },
+  };
+  function renderOptions() {
+    setText('optTitle', T.optTitle);
+    var rows = $('rows');
+    rows.innerHTML = '';
+    Object.keys(forms).forEach(function (k) {
+      var f = forms[k];
+      var wrap = document.createElement('div');
+      wrap.id = 'opt-' + k;
+      wrap.innerHTML =
+        '<button type="button" class="row-btn" aria-expanded="false" aria-controls="form-' + k + '">' + esc(f.label) + '</button>' +
+        '<form class="opt-form" id="form-' + k + '" novalidate hidden>' +
+          '<p class="lead">' + esc(f.lead) + '</p>' +
+          '<div class="form-group"><label for="ph-' + k + '">' + esc(T.phoneLabel) + '</label><input id="ph-' + k + '" name="phone" type="tel" inputmode="tel" autocomplete="tel" /></div>' +
+          '<p class="err" id="err-' + k + '" hidden>' + esc(T.phoneError) + '</p>' +
+          '<div class="form-group"><label for="nt-' + k + '">' + esc(f.note) + '</label>' +
+            (f.multiline ? '<textarea id="nt-' + k + '" name="note" rows="3"></textarea>' : '<input id="nt-' + k + '" name="note" type="text" />') + '</div>' +
+          '<button type="submit" class="btn-submit">' + esc(T.send) + '</button>' +
+        '</form>';
+      rows.appendChild(wrap);
+      var btn = wrap.querySelector('.row-btn'), form = wrap.querySelector('form');
+      btn.addEventListener('click', function () {
+        track('tap_option', { option: k });
+        g('letter_tap', { what: k });
+        var opening = form.hidden;
+        Object.keys(forms).forEach(function (o) { setOpen(o, false); });
+        if (opening) {
+          setOpen(k, true);
+          if (!f.openedAt) f.openedAt = Date.now();
+          track('form_open', { option: k });
+          var ph = $('ph-' + k); try { ph.focus({ preventScroll: true }); } catch (e) {}
+        }
+      });
+      form.addEventListener('submit', function (e) { e.preventDefault(); submit(k); });
+    });
+    renderLater(null);
+  }
+  function setOpen(k, on) {
+    var wrap = $('opt-' + k); if (!wrap) return;
+    var form = wrap.querySelector('form'), btn = wrap.querySelector('.row-btn');
+    if (!form || !btn) return;
+    form.hidden = !on; btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function phoneE164(s) {
+    var d = String(s || '').replace(/\D/g, '');
+    if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+    return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) ? '+1' + d : null;
+  }
+  function submit(k) {
+    var f = forms[k];
+    var phEl = $('ph-' + k), ntEl = $('nt-' + k), err = $('err-' + k);
+    var phone = phoneE164(phEl.value);
+    if (!phone) { err.hidden = false; phEl.setAttribute('aria-invalid', 'true'); try { phEl.focus(); } catch (e) {} return; }   // keep what they typed
+    err.hidden = true; phEl.removeAttribute('aria-invalid');
+    var note = String(ntEl.value || '').trim().slice(0, 1500);
+    track('form_submit', { option: k, phone: phone, note: note }, true);
+    g('letter_form', { what: k });
+    if (!D || !code) backupLead(k, phone, note, f);
+    f.sent = true;
+    var wrap = $('opt-' + k);
+    wrap.innerHTML = '<div class="thanks" role="status">' + rich(T.sent) + '</div>';
+  }
+  // When the page data could not be loaded (unknown code or Mission Control down) the event above may go nowhere,
+  // so the request also goes through the site's regular contact form endpoint, which has its own fallback.
+  function backupLead(k, phone, note, f) {
+    try {
+      var v = vals();
+      var body = {
+        fullName: 'Letter QR visitor', phone: phone, address: v.street,
+        about: 'sell', smsConsent: false,
+        message: 'Letter page (' + (k === 'number' ? 'wants a cash number' : 'curious what it is worth') + ', code ' + (code || rawCode || 'none') + '). ' + note,
+        _t: Math.max(3000, Date.now() - (f.openedAt || startedAt)), fax_number: '',
+      };
+      fetch('/api/submit-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  var laterPick = null;
+  function renderLater(pick) {
+    laterPick = pick;
+    var chosen = null;
+    T.chips.forEach(function (c) { if (c[0] === pick) chosen = c; });
+    if (chosen) {
+      var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + chosen[2]);
+      var month = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      $('laterThanks').innerHTML = '<div class="thanks" role="status">' + rich(T.laterThanks, { month: month, number: vals().number }) + '</div>';
+      $('laterQ').hidden = true;
+      $('rows').hidden = true;
+      $('optTitle').hidden = true;
+    } else {
+      $('laterThanks').innerHTML = '';
+      $('laterQ').hidden = false;
+      setText('laterQ', T.laterQ);
+    }
+    var chips = $('chips');
+    chips.innerHTML = '';
+    T.chips.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = c[1];
+      b.setAttribute('aria-pressed', c[0] === pick ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        if (c[0] === laterPick) return;
+        track('checkback', { when: c[0] }, true);
+        g('letter_tap', { what: 'checkback_' + c[0] });
+        renderLater(c[0]);
+      });
+      chips.appendChild(b);
+    });
+  }
+
+  function renderReviews() {
+    setText('revTitle', T.revTitle); setText('revRating', T.revRating); setText('revMore', T.revMore);
+    $('revList').innerHTML = REVIEWS.map(function (r) {
+      return '<article class="review"><div class="stars">★★★★★</div><blockquote>“' + esc(r.text) + '”</blockquote>' +
+        '<footer><span class="avatar">' + esc(r.who.charAt(0)) + '</span><span><strong>' + esc(r.who) + '</strong>' + esc(r.when) + '</span></footer></article>';
+    }).join('');
+  }
+
+  function renderNearby() {
+    var n = D && D.nearby;
+    var sec = $('sNearby');
+    if (!n || !(n.title || n.line)) { sec.hidden = true; return; }
+    setText('nearTitle', T.nearTitle); setText('nearHead', n.title || ''); setText('nearLine', n.line || '');
+    var img = $('nearImg');
+    if (n.photo && /^\/[^\/]/.test(n.photo)) { img.onerror = function () { img.hidden = true; }; img.src = n.photo; img.hidden = false; }
+    else img.hidden = true;
+    sec.hidden = false;
+  }
+
+  function renderOptout() {
+    var box = $('optoutBox');
+    box.innerHTML = '<button type="button" class="linkish" id="optoutLink">' + esc(T.optout) + '</button>';
+    $('optoutLink').addEventListener('click', function () {
+      var ask = hasAddr() ? fill(T.optoutAsk, vals()) : T.optoutAskGeneral;
+      box.innerHTML = '<div class="confirm"><p>' + esc(ask) + '</p><div class="btns">' +
+        '<button type="button" class="btn btn-primary" id="optYes">' + esc(T.optoutYes) + '</button>' +
+        '<button type="button" class="btn btn-ghost" id="optNo">' + esc(T.optoutNo) + '</button></div></div>';
+      $('optNo').addEventListener('click', renderOptout);
+      $('optYes').addEventListener('click', function () {
+        if (!code) {
+          // No code to record it against: let them text it in (the text goes to Ryan with the request prewritten).
+          location.href = smsHref(textNumber(), T.optoutSmsBody);
+          return;
+        }
+        track('optout', {}, true);
+        g('letter_optout');
+        box.innerHTML = '<div class="thanks done" role="status">' + rich(hasAddr() ? T.optoutDone : T.optoutDoneGeneral, vals()) + '</div>';
+      });
+    });
+    var legal = esc(T.legal);
+    if (CFG.PRIVACY_URL) legal += ' · <a href="' + esc(CFG.PRIVACY_URL) + '">' + esc(T.privacy) + '</a>';
+    $('legal').innerHTML = legal;
+  }
+
+  function renderOptedOut() {
+    $('page').hidden = true;
+    var v = vals();
+    var num = '<a class="more" href="tel:' + esc(callNumber()) + '" id="optedCall">' + esc(v.number) + '</a>';
+    $('optedOutBox').innerHTML = '<div class="thanks" role="status">' + rich(hasAddr() ? T.optoutDone : T.optoutDoneGeneral, v) + '</div>' +
+      '<p>' + esc(T.optedOutNumber).replace('{number}', num) + '</p>';
+    $('optedOut').hidden = false;
+    $('optedCall').addEventListener('click', function () { track('tap_call', { number: callNumber() }, true); g('letter_tap', { what: 'call' }); });
+  }
+
+  // The parts that don't depend on the owner's data are drawn once (so nothing typed is lost when the data arrives).
+  function renderStatic() { renderHow(); renderOptions(); renderReviews(); renderOptout(); }
+  function renderData() {
+    if (D && D.opted_out === true) { renderOptedOut(); return; }
+    renderTop(); renderVideo(); renderContact(); renderNearby();
+    try { if (window.LRGT) window.LRGT.watchSections(document); } catch (e) {}
+  }
+
+  function showDebug() {
+    if (!debug) return;
+    var el = $('debugLine');
+    el.textContent = 'debug · ' + why + ' · code=' + (code || rawCode || '-') + ' · ' + CFG.pageVersion;
+    el.hidden = false;
+  }
+
+  // ─── Taps that leave the page: record them first (sendBeacon), never block the tel:/sms: navigation ───
+  $('callBtn').addEventListener('click', function () { track('tap_call', { number: callNumber() }, true); g('letter_tap', { what: 'call' }); });
+  $('textBtn').addEventListener('click', function () { track('tap_text', { number: textNumber() }, true); g('letter_tap', { what: 'text' }); });
+  // Other links on the page (top bar, "See all reviews").
+  document.addEventListener('click', function (e) {
+    try {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.id === 'callBtn' || a.id === 'textBtn' || a.id === 'optedCall' || a.classList.contains('video-slot')) return;
+      track('link_click', { href: a.href, text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80) }, true);
+    } catch (err) {}
+  }, true);
+
+  // Google: hear about video progress from track.js (pct only).
+  function hookGoogleVideo() {
+    try {
+      if (!window.LRGT) return;
+      window.LRGT.onTrack(function (e) {
+        if (e.event === 'video_play') g('letter_video', { pct: 0 });
+        else if (e.event === 'video_progress') g('letter_video', { pct: e.detail.pct });
+        else if (e.event === 'video_complete') g('letter_video', { pct: 100 });
+      });
+    } catch (e) {}
+  }
+
+  // ─── Start: the general page right away, then the owner's own page when the data arrives ───
+  renderStatic();
+  renderData();
+  if (debug) { $('debugLine').textContent = 'debug · loading · ' + CFG.pageVersion; $('debugLine').hidden = false; }
+
+  function startTracking() {
+    if (!code || !window.LRGT) return;
+    var r = window.LRGT.letter(code);
+    prevLetter = r && r.previous;
+    track('scan', {}, true);
+    hookGoogleVideo();
+    window.LRGT.watchSections(document);
+  }
+  if (window.LRGT) startTracking(); else document.addEventListener('DOMContentLoaded', startTracking);
+
+  function loaded(data) {
+    D = data; why = 'ok';
+    renderData();
+    showDebug();
+    g('letter_scan');
+  }
+  function failed(reason) {
+    why = reason; D = null;
+    showDebug();
+    g('letter_scan');
+  }
+  if (!code) { failed(why); }
+  else {
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; failed('api timeout'); } }, CFG.apiTimeoutMs);
+    fetch('/api/scan?code=' + encodeURIComponent(code), { headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, j: j }; });
+      })
+      .then(function (x) {
+        if (done) return; done = true; clearTimeout(timer);
+        if (x.status === 200 && x.j && x.j.ok === true) return loaded(x.j);
+        if (x.status === 404) {
+          try { if (prevLetter && prevLetter.code !== code && window.LRGT) window.LRGT.restore(prevLetter); } catch (e) {}
+          return failed('unknown code (404)');
+        }
+        failed('api ' + x.status + (x.j && x.j.error ? ' ' + x.j.error : ''));
+      })
+      .catch(function (err) { if (done) return; done = true; clearTimeout(timer); failed('network ' + ((err && err.message) || '')); });
+  }
+})();
+</script>
+</body>
+</html>
