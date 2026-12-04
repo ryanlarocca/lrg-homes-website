@@ -15,10 +15,8 @@ const MC_BASE = 'https://mission-control-three-chi.vercel.app'; // same as api/s
 const TIMEOUT_MS = 4000;
 const CODE_RE = /^[A-Za-z0-9]{7}$/;
 const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pingdom|monitor|preview|curl|wget|python|node-fetch|axios|go-http/i;
-const EVENTS = [
-  'scan', 'page_view', 'video_play', 'video_progress', 'video_complete', 'video_replay', 'tap_call', 'tap_text',
-  'tap_option', 'checkback', 'form_open', 'form_submit', 'optout', 'link_click', 'time_on_page', 'scroll_depth',
-];
+// Shape check only: Mission Control accepts any event name of this shape, so a new event needs no change here.
+const EVENT_RE = /^[a-z_]{2,40}$/;
 const MAX_EVENTS = 50;
 
 // ─── Best-effort rate limit (per warm instance, per IP, per minute) ──────────
@@ -65,7 +63,7 @@ function decode(v) {
 }
 
 function cleanEvent(e) {
-  if (!e || typeof e !== 'object' || EVENTS.indexOf(e.event) === -1) return null;
+  if (!e || typeof e !== 'object' || typeof e.event !== 'string' || !EVENT_RE.test(e.event)) return null;
   let detail = e.detail && typeof e.detail === 'object' && !Array.isArray(e.detail) ? e.detail : {};
   try { if (JSON.stringify(detail).length > 2000) detail = { truncated: true }; } catch (err) { detail = {}; }
   const ts = Number(e.ts);
