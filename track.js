@@ -192,6 +192,16 @@
     }
   }));
   window.addEventListener('pagehide', function () { leave(); });
+  // Some browsers drop a beacon sent from pagehide during a same-tab navigation (headless Chromium does);
+  // beforeunload and the tap on the link itself come earlier, so the totals are sent from there too.
+  window.addEventListener('beforeunload', function () { leave(); });
+  var onLeavingTap = safe(function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a || a.target === '_blank' || ev.defaultPrevented) return;
+    var href = a.getAttribute('href') || '';
+    if (/^(#|tel:|sms:|mailto:|javascript:)/i.test(href)) return;   // tel: / sms: hide the page instead: visibilitychange covers it
+    leave();   // bubble phase: the page's own capture-phase link_click is already queued, so it goes in the same beacon
+  });
   window.addEventListener('scroll', measureScroll, { passive: true });
 
   // ─── Videos: through the VT object in video.js, plus any other <video> on the page ─────────────────
@@ -247,6 +257,7 @@
     code = c; visitorId = v; sessionId = sessionIdNow();
     measureScroll();
     hookVideos();
+    document.addEventListener('click', onLeavingTap, false);
   }
 
   // Letter page: called by letter.html with the code from the URL.
