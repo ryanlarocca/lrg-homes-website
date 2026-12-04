@@ -79,7 +79,7 @@
   });
   var track = safe(function (event, detail, now) {
     if (!code || typeof event !== 'string' || !NAME_RE.test(event)) return;
-    var e = { event: event, path: location.pathname, detail: detail && typeof detail === 'object' ? detail : {}, ts: Date.now() };
+    var e = { event: event, path: mode === 'letter' ? '/q/' + code : location.pathname, detail: detail && typeof detail === 'object' ? detail : {}, ts: Date.now() };
     queue.push(e);
     for (var i = 0; i < listeners.length; i++) { try { listeners[i](e); } catch (err) {} }
     if (now) flush(false);

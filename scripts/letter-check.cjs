@@ -57,7 +57,7 @@ async function hide(page) {   // what a phone does when it switches to the diale
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 
   // ── 1. Normal owner ──────────────────────────────────────────────────────
   const leadsBefore = (await (await fetch(BASE + '/__leads')).json()).length;
@@ -222,7 +222,15 @@ async function hide(page) {   // what a phone does when it switches to the diale
   const gEvents = JSON.parse(dl).filter((a) => a[0] === 'event');
   check('Google: only letter_* / site video events', gEvents.every((a) => /^letter_(scan|video|tap|form|optout)$/.test(a[1]) || /^video_/.test(a[1])), gEvents.map((a) => a[1]));
   check('Google: letter params', gEvents.filter((a) => /^letter_/.test(a[1])).every((a) => a[2].letter_campaign === 'mf-jan-2027' && a[2].letter_version === 'B' && a[2].letter_test === true && Object.keys(a[2]).every((k) => ['letter_campaign', 'letter_version', 'letter_test', 'pct', 'what'].includes(k))), gEvents);
-  check('Google: config page_location is /q/', JSON.parse(dl).some((a) => a[0] === 'config' && a[2] && /\/q\/$/.test(a[2].page_location) && a[2].page_path === '/q/'));
+  check('Google: config page_location is /letter', JSON.parse(dl).some((a) => a[0] === 'config' && a[2] && /\/letter$/.test(a[2].page_location) && a[2].page_path === '/letter'));
+  // The code is out of the address bar before Google's tag loads (the tag reads the address itself for top= / dl=).
+  check('address bar: the code is gone (/letter)', new URL(page.url()).pathname === '/letter', page.url());
+  check('Google: no request carries the code anywhere', !googleHits.some((h) => /abc1234/i.test(h.url + ' ' + h.post + ' ' + JSON.stringify(h.headers))), googleHits.filter((h) => /abc1234/i.test(h.url + ' ' + h.post + ' ' + JSON.stringify(h.headers))).map((h) => h.url.slice(0, 200)));
+  check('events to our own back end keep path /q/<code>', ev.length > 0 && ev.every((e) => e.path === '/q/abc1234'), [...new Set(ev.map((e) => e.path))]);
+  // Reload at /letter: the tab remembers the code, so the owner still sees their own page.
+  await page.reload();
+  await page.waitForFunction(() => /123 Main St/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
+  check('reload at /letter keeps the owner\'s page', /123 Main St/.test(await page.evaluate(() => document.body.innerText)));
   check('Google: letter_video pcts', JSON.stringify(gEvents.filter((a) => a[1] === 'letter_video').map((a) => a[2].pct)) === '[0,25,50,75,100]', gEvents.filter((a) => a[1] === 'letter_video'));
   await ctx.close();
 

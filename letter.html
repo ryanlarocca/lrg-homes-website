@@ -7,6 +7,31 @@
   <meta name="robots" content="noindex, nofollow" />
   <!-- Nothing about this page's address (/q/<code>) is sent to other sites, Google included. -->
   <meta name="referrer" content="same-origin" />
+  <script>
+    // The letter code leaves the address bar before anything from another site loads. Google's tag reads the
+    // page address by itself on some of its requests (top=, dl=, form_destination) whatever page_location says,
+    // so the address has to be clean already: /q/<code> becomes /letter. The code is kept for this tab in
+    // sessionStorage (reload, Back); a later visit to /letter falls back to the code this browser scanned last.
+    (function () {
+      var raw = '', fromUrl = false;
+      try {
+        var m = location.pathname.match(/^\/q\/([^\/?#]+)/i);
+        var q = new URLSearchParams(location.search);
+        if (m) { fromUrl = true; try { raw = decodeURIComponent(m[1]); } catch (e) { raw = m[1]; } }
+        else if (q.get('code')) { fromUrl = true; raw = q.get('code'); }
+        if (fromUrl) {
+          try { sessionStorage.setItem('lrg-q', raw); } catch (e) {}
+          try { q.delete('code'); var rest = q.toString(); history.replaceState(null, '', '/letter' + (rest ? '?' + rest : '')); } catch (e) {}
+        } else {
+          try { raw = sessionStorage.getItem('lrg-q') || ''; } catch (e) {}
+          if (!raw) { try { var o = JSON.parse(localStorage.getItem('lrg-letter') || 'null'); if (o && typeof o.code === 'string') raw = o.code; } catch (e) {} }
+        }
+      } catch (e) {}
+      window.LRG_Q = { raw: String(raw || '').slice(0, 40), fromUrl: fromUrl };
+      // Google is only loaded when the address really is clean (replaceState can fail in an odd browser).
+      window.LRG_GOOGLE_OK = !/^\/q\/./i.test(location.pathname) && !/[?&]code=/i.test(location.search);
+    })();
+  </script>
   <meta name="theme-color" content="#f7f4ee" />
   <!-- Every path on this page is absolute: it is served at /q/<code>, where relative paths would break. -->
   <script src="/theme.js"></script>
@@ -15,15 +40,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 
-  <!-- Google tag (gtag.js): same tag as every other page. On this page Google is told the address is /q/ only,
-       never the code, and gets only the letter_* events below (no code, address, phone or anything personal). -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11434036654"></script>
+  <!-- Google tag (gtag.js): same tag as every other page, loaded only once the address is clean (script above).
+       Google gets only the letter_* events below (no code, address, phone or anything personal). -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('set', { page_location: location.origin + '/q/', page_path: '/q/', page_title: 'Letter', page_referrer: '' });
-    gtag('config', 'AW-11434036654', { page_location: location.origin + '/q/', page_path: '/q/', page_title: 'Letter', page_referrer: '' });
+    if (window.LRG_GOOGLE_OK) {
+      gtag('js', new Date());
+      gtag('set', { page_location: location.origin + '/letter', page_path: '/letter', page_title: 'Letter', page_referrer: '' });
+      gtag('config', 'AW-11434036654', { page_location: location.origin + '/letter', page_path: '/letter', page_title: 'Letter', page_referrer: '' });
+      (function () { var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=AW-11434036654'; document.head.appendChild(g); })();
+    }
   </script>
 
   <script>window.LRG_LETTER = true;</script>
@@ -272,15 +299,14 @@
     video:        { id: 'letter-jan27', src: '/assets/videos/got-a-letter-safe.mp4?v=2', src_small: null, poster: '/assets/images/got-a-letter-poster.jpg' },
     apiTimeoutMs: 6000,
     PRIVACY_URL:  null,                          // set to '/privacy' (or similar) to show a privacy link in the footer
-    pageVersion:  'letter-2026-12-04.1',
+    pageVersion:  'letter-2026-12-04.2',
   };
   // ═══════════════════════════════════════════════════════════════════════════════════════════
 
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
   var debug = params.get('debug') === '1';
-  var m = location.pathname.match(/^\/q\/([^\/?#]+)/i);
-  var rawCode = m ? decodeURIComponent(m[1]) : (params.get('code') || '');
+  var rawCode = (window.LRG_Q && window.LRG_Q.raw) || '';   // set by the script in <head>, which also cleans the address
   var code = /^[A-Za-z0-9]{7}$/.test(rawCode) ? rawCode.toLowerCase() : null;
   var D = null;                    // page data from /api/scan (null = general page)
   var why = code ? 'loading' : 'no code in URL';
