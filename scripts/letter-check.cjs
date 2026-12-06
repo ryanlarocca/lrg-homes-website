@@ -181,7 +181,7 @@ async function hide(page) {   // what a phone does when it switches to the diale
   check('never mind restores the link', await page.isVisible('#optoutLink'));
   await page.click('#optoutLink');
   await page.click('#optYes');
-  check('optout done text', (await page.textContent('#optoutBox')).includes("Done. You won't get any more letters from me about 123 Main St. I'm sorry for the bother."));
+  check('optout done text', (await page.textContent('#optoutBox')).includes("You're off my list for good. You won't get any more letters from me about 123 Main St.") && !(await page.textContent('#optoutBox')).includes('sorry'));
   await shot(page, '08-optout-done');
   await sleep(300);
   ev = await events();
