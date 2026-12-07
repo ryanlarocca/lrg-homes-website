@@ -6,11 +6,12 @@
 // Serves the site like Vercel does here (clean URLs, /q/:code → letter.html) and runs the real api/scan.js,
 // pointed at a fake Mission Control inside this process. Fake codes (all made-up data):
 //   /q/abc1234  a normal owner: photo, year owned, nearby building
-//   /q/nophoto  no photo and no year
+//   /q/nophoto  no photo, no year, no county facts (no table)
 //   /q/optout1  already opted out
 //   /q/zzzzzzz  unknown code (any other 7-character code too)
 //   /q/apidown  Mission Control answers 503
 //   /q/apislow  Mission Control never answers in time (the proxy gives up after 4 s)
+// Any event name of the shape [a-z_]{2,40} is forwarded (checkback, checkback_contact, …): no list to update here.
 // Every event body the proxy forwards is printed and kept at GET /__events (DELETE /__events clears it).
 // Posts to /api/submit-lead are answered here and kept at GET /__leads. Add ?debug=1 to the page for its event panel.
 
@@ -36,6 +37,7 @@ const OWNERS = {
   abc1234: { ...BASE, code: 'abc1234',
     property: { address: '123 Main St', city: 'San Jose', state: 'CA', zip: '95112' },
     owned_since: 1998, units: 4, has_photo: true,
+    facts: { lot_sqft: 6250, building_sqft: 3480, year_built: 1962, units: 4, stories: null },   // stories blank: its row is hidden
     text_body: 'Hi Ryan, I got your letter about 123 Main St.',
     nearby: { title: '6 units in Sunnyvale', line: 'Bought in 2025, as is, tenants in place.', photo: '/assets/images/stories/limewood/exterior.jpg' } },
   nophoto: { ...BASE, code: 'nophoto', version: 'A', test: false,

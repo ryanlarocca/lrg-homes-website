@@ -13,6 +13,27 @@
 
   <meta name="theme-color" content="#f7f4ee" />
   <script src="theme.js"></script>
+  <script>
+    // Coming from a letter page (/q/<code>, whose "LRG Homes" link is /?from=letter): they have just watched the
+    // letter video there, so the hero shows a review instead of it. The flag lasts for this tab; the param leaves the
+    // address bar before Google's tag loads. Nothing personal is in it: the code never goes in this address.
+    (function () {
+      var on = false;
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.get('from') === 'letter') {
+          on = true;
+          try { sessionStorage.setItem('lrg-from-letter', '1'); } catch (e) {}
+          q.delete('from');
+          var rest = q.toString();
+          try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
+        } else {
+          try { on = sessionStorage.getItem('lrg-from-letter') === '1'; } catch (e) {}
+        }
+      } catch (e) { on = /[?&]from=letter(&|$)/.test(location.search); }
+      if (on) document.documentElement.classList.add('from-letter');
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -121,6 +142,7 @@
         <h1>I buy houses in the South Bay and bring them <em>back to life.</em></h1>
       </div>
       <div class="hero-media">
+        <div class="hero-std">
         <!-- The player is in the page from the start (not created on tap): iPhones refused to play a video element made by script. -->
         <div class="video-slot has-player" id="intro" data-video-id="got-a-letter" data-video-safe="assets/videos/got-a-letter-safe.mp4?v=2" data-video-probe="assets/videos/limewood-v2.mp4">
           <video playsinline preload="none" poster="assets/images/got-a-letter-poster.jpg" aria-label="Got a letter from me? A one-minute video from Ryan LaRocca">
@@ -135,6 +157,17 @@
           </button>
         </div>
         <a class="btn btn-primary hero-call" href="tel:+16506703914" data-video-call="got-a-letter">Call or text (650) 670-3914</a>
+        </div>
+        <!-- Shown instead of the video to visitors coming from their letter page (html.from-letter, see <head>). -->
+        <div class="hero-alt" id="heroAlt">
+          <article class="review hero-review">
+            <div class="stars">★★★★★</div>
+            <blockquote>“Ryan Larocca of LRG Homes purchased my home in San Jose. In my experience Ryan was straight forward and honest. He did not play games. We agreed on a fast, as-is transaction and Ryan executed his side smoothly and as agreed. …”</blockquote>
+            <footer><span class="avatar">B</span><span><strong>Bill D.</strong>March 2026</span><a class="verify" href="https://share.google/dMrwtgftgTmkra3TM" target="_blank" rel="noopener">Google →</a></footer>
+          </article>
+          <p class="hero-rating"><a href="#reviews"><strong>5.0</strong> <span class="stars">★★★★★</span> · 15 reviews on Google</a></p>
+          <a class="btn btn-primary hero-call" href="tel:+16506703914">Call or text (650) 670-3914</a>
+        </div>
       </div>
       <div class="hero-body">
         <p class="lede">I'm Ryan LaRocca. LRG Homes is a small San Jose company: me, and the crews I've worked with for years. If you got a letter from me, this is who you'd be dealing with.</p>

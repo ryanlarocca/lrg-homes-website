@@ -204,6 +204,15 @@ html:not([data-theme="night"]) .footer-brand img { filter: invert(1); }
 .hero .lede { margin-bottom: 30px; max-width: 540px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .hero-note { margin-top: 18px; font-size: .92rem; color: var(--muted); }
+/* Visitors coming from their letter page (html.from-letter, set in index.html's <head>): a review instead of the video. */
+.hero-alt { display: none; }
+html.from-letter .hero-std { display: none; }
+html.from-letter .hero-alt { display: block; }
+.hero-review { margin: 0; }
+.hero-review blockquote { margin-bottom: 14px; }
+.hero-rating { margin-top: 12px; font-size: .92rem; color: var(--muted); text-align: center; }
+.hero-rating a { color: inherit; }
+.hero-rating strong { color: var(--ink); }
 
 /* ─── VIDEO SLOT ─── */
 .video-slot {

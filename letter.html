@@ -139,6 +139,10 @@
     .chip { flex: 1 1 0; min-width: 92px; padding: 13px 10px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--ink); font-weight: 600; font-size: .95rem; cursor: pointer; white-space: nowrap; }
     .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     .later .thanks { margin-bottom: 12px; }
+    .opt-form.cb-form { margin: 0 0 16px; border: 1.5px solid var(--line); border-radius: 12px; }
+    .cb-form .btn-submit { margin-bottom: 12px; }
+    .cb-form .hint.empty { color: var(--ink-2); margin: 0 0 12px; }
+    .cb-form textarea { min-height: 0; }
 
     .rating { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--ink-2); font-weight: 600; }
     .rating .stars { font-size: 1.1rem; }
@@ -183,7 +187,7 @@
 </svg>
 
 <header class="lt-bar">
-  <div class="lt"><span class="name">Ryan LaRocca</span><a href="/">LRG Homes</a></div>
+  <div class="lt"><span class="name">Ryan LaRocca</span><a href="/?from=letter" id="homeLink">LRG Homes</a></div>
 </header>
 
 <main id="page">
@@ -235,6 +239,7 @@
       <div class="rows" id="rows"></div>
       <div class="later" id="later">
         <div id="laterThanks"></div>
+        <div id="laterForm" hidden></div>
         <p id="laterQ"></p>
         <div class="chips" id="chips"></div>
       </div>
@@ -330,6 +335,15 @@
     laterQ:          "Not ready yet? Check back with me in:",
     chips:           [["3m", "3 months", 3], ["6m", "6 months", 6], ["1y", "1 year +", 12]],
     laterThanks:     "**Got it. Thank you.** I'll check back with you in {month}. If anything changes before then, my number is {number}.",
+    // The small optional form under the check-back thank-you (Ryan 12-6; wording is a draft).
+    cbLead:          "Want me to reach out when you're getting closer? Leave your name and number. Totally optional.",
+    cbName:          "Your name",
+    cbPhone:         "Phone",
+    cbBuilding:      "Building",
+    cbNote:          "Anything else",
+    cbSend:          "Send",
+    cbEmpty:         "Nothing to send yet. Add your name, a number or a note, or just leave it. You're all set either way.",
+    cbSent:          "**Got it{comma}{first}.** I'll reach out around {month}.",
     revTitle:        "What sellers say",
     revRating:       "5.0 on Google",
     revMore:         "See all reviews",
@@ -362,7 +376,7 @@
     video:        { id: 'letter-jan27', src: '/assets/videos/got-a-letter-safe.mp4?v=2', src_small: null, poster: '/assets/images/got-a-letter-poster.jpg' },
     apiTimeoutMs: 6000,
     PRIVACY_URL:  null,                          // set to '/privacy' (or similar) to show a privacy link in the footer
-    pageVersion:  'letter-2026-12-04.3',
+    pageVersion:  'letter-2026-12-06.1',
   };
   // ═══════════════════════════════════════════════════════════════════════════════════════════
 
@@ -603,7 +617,7 @@
   function fillBuilding() {
     if (!hasAddr()) return;
     var v = vals(), bldg = [v.street, D.property.city].filter(Boolean).join(', ');
-    Object.keys(forms).forEach(function (k) { var el = $('bd-' + k); if (el && !el.value) el.value = bldg; });
+    Object.keys(forms).concat(['cb']).forEach(function (k) { var el = $('bd-' + k); if (el && !el.value) el.value = bldg; });
   }
   function setOpen(k, on) {
     var wrap = $('opt-' + k); if (!wrap) return;
@@ -682,17 +696,22 @@
   }
 
   var laterPick = null;
-  function renderLater(pick) {
-    laterPick = pick;
+  function monthFor(pick) {
     var chosen = null;
     T.chips.forEach(function (c) { if (c[0] === pick) chosen = c; });
-    if (chosen) {
-      var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + chosen[2]);
-      var month = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    if (!chosen) return '';
+    var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + chosen[2]);
+    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }
+  function renderLater(pick) {
+    laterPick = pick;
+    var month = monthFor(pick);
+    if (month) {
       $('laterThanks').innerHTML = '<div class="thanks" role="status">' + rich(T.laterThanks, { month: month, number: vals().number }) + '</div>';
       $('laterQ').hidden = true;
       $('rows').hidden = true;
       $('optTitle').hidden = true;
+      showCheckbackForm();
     } else {
       $('laterThanks').innerHTML = '';
       $('laterQ').hidden = false;
@@ -712,6 +731,89 @@
       });
       chips.appendChild(b);
     });
+  }
+
+  // The optional "reach out when you're closer" form under the check-back thank-you. Everything in it is optional;
+  // the chip tap above already counted. It is drawn once and never redrawn, so changing the chip keeps what was
+  // typed. Same guards as the offer form: the hidden trap box and the time since it appeared go to the server,
+  // and a phone, when given, must be a real 10-digit number.
+  var CB = { sent: false, openedAt: 0, sentFirst: '' };
+  var CBLIM = { name: 80, property: 120, note: 500 };
+  function showCheckbackForm() {
+    var box = $('laterForm');
+    if (!box.firstChild) {
+      var v = vals();
+      var bldg = hasAddr() ? [v.street, D.property.city].filter(Boolean).join(', ') : '';
+      var k = 'cb';
+      box.innerHTML =
+        '<form class="opt-form cb-form" id="form-cb" novalidate>' +
+          '<p class="lead">' + esc(T.cbLead) + '</p>' +
+          field(k, 'nm', T.cbName, '<input id="nm-cb" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="' + CBLIM.name + '" />') +
+          field(k, 'ph', T.cbPhone, '<input id="ph-cb" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" />') +
+          '<p class="err" id="ect-cb" hidden></p>' +
+          field(k, 'bd', T.cbBuilding, '<input id="bd-cb" name="building" type="text" autocomplete="off" maxlength="' + CBLIM.property + '" value="' + esc(bldg) + '" />') +
+          field(k, 'nt', T.cbNote, '<textarea id="nt-cb" name="note" rows="2" maxlength="' + CBLIM.note + '"></textarea>') +
+          '<p class="hint empty" id="cbEmpty" hidden></p>' +
+          '<div class="trap" aria-hidden="true"><label for="hp-cb">Leave this empty</label><input id="hp-cb" name="company_site" type="text" tabindex="-1" autocomplete="off" /></div>' +
+          '<button type="submit" class="btn-submit">' + esc(T.cbSend) + '</button>' +
+        '</form>' +
+        '<div class="thanks" id="cbThanks" role="status" hidden></div>';
+      $('form-cb').addEventListener('submit', function (e) { e.preventDefault(); submitCheckback(); });
+      // Typing again clears the hint / phone error (the page never scolds what is already fixed).
+      $('form-cb').addEventListener('input', function (e) {
+        $('cbEmpty').hidden = true;
+        if (e.target && e.target.id === 'ph-cb') { showErr('ect-cb', ''); e.target.removeAttribute('aria-invalid'); }
+      });
+      CB.openedAt = Date.now();
+    }
+    if (CB.sent) showCbThanks();   // the month follows the chip
+    box.hidden = false;
+  }
+  function showCbThanks() {
+    var first = CB.sentFirst;
+    $('cbThanks').innerHTML = rich(T.cbSent, { comma: first ? ', ' : '', first: first, month: monthFor(laterPick) });
+    $('cbThanks').hidden = false;
+    $('form-cb').hidden = true;
+  }
+  function submitCheckback() {
+    if (CB.sent || !laterPick) return;
+    var ph = $('ph-cb'); if (ph) ph.removeAttribute('aria-invalid');
+    showErr('ect-cb', '');
+    var name = val('nm-cb', CBLIM.name), rawPhone = val('ph-cb', 30), note = val('nt-cb', CBLIM.note), property = val('bd-cb', CBLIM.property);
+    if (!name && !rawPhone && !note) { setText('cbEmpty', T.cbEmpty); $('cbEmpty').hidden = false; return; }
+    $('cbEmpty').hidden = true;
+    var phone = rawPhone ? phoneE164(rawPhone) : null;
+    if (rawPhone && !phone) { showErr('ect-cb', T.phoneError, 'ph-cb'); return; }
+    var detail = { when: laterPick };
+    if (name) detail.name = name;
+    if (phone) detail.phone = phone;
+    if (property) detail.property = property;
+    if (note) detail.note = note;
+    detail.hp = val('hp-cb', 200);
+    detail.elapsed_ms = Date.now() - (CB.openedAt || startedAt);
+    track('checkback_contact', detail, true);
+    g('letter_form', { what: 'checkback_contact' });
+    if ((!D || !code) && phone) backupCheckback(detail);
+    CB.sent = true;
+    var first = name ? name.split(/\s+/)[0] : '';
+    CB.sentFirst = first ? first.charAt(0).toUpperCase() + first.slice(1) : '';
+    showCbThanks();
+  }
+  // No owner record to attach it to (general page): like the offer form, it goes through the site's contact form
+  // endpoint instead. That endpoint needs a name and a phone, so it is only sent when a phone was given.
+  function backupCheckback(d) {
+    try {
+      var month = monthFor(d.when);
+      var lines = ['Letter page: not ready yet, reach out around ' + month + ' (' + d.when + ')', 'code ' + (code || rawCode || 'none')];
+      if (d.property) lines.push('Building: ' + d.property);
+      if (d.note) lines.push('Note: ' + d.note);
+      var body = {
+        fullName: d.name || 'No name given', phone: d.phone, email: '', address: d.property || vals().street,
+        about: 'sell', smsConsent: false, message: lines.join('\n'),
+        _t: d.elapsed_ms, fax_number: d.hp,
+      };
+      fetch('/api/submit-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(function () {});
+    } catch (e) {}
   }
 
   function renderReviews() {
