@@ -317,7 +317,7 @@ const visible = (page, sel) => page.isVisible(sel);
   check('Google: no address / name / phone / email / note in dataLayer', !/Main St|Ana|Carla|carla|Bo@|bo@|555|680-?3671|6803671|Lease/.test(dl), dl);
   const gEvents = JSON.parse(dl).filter((a) => a[0] === 'event');
   check('Google: only letter_* events (plus the site-wide video_* events from video.js)', gEvents.every((a) => /^letter_(scan|video|tap|form|optout)$/.test(a[1]) || /^video_/.test(a[1])), gEvents.map((a) => a[1]));
-  check('Google: letter params only', gEvents.filter((a) => /^letter_/.test(a[1])).every((a) => a[2].letter_campaign === 'mf-jan-2027' && a[2].letter_version === 'B' && a[2].letter_test === true && Object.keys(a[2]).every((k) => ['letter_campaign', 'letter_version', 'letter_test', 'pct', 'what'].includes(k))), gEvents);
+  check('Google: letter params only', gEvents.filter((a) => /^letter_/.test(a[1])).every((a) => a[2].letter_campaign === 'mf-jan-2027' && a[2].letter_version === 'B' && a[2].letter_test === true && a[2].letter_warm === 'no' && Object.keys(a[2]).every((k) => ['letter_campaign', 'letter_version', 'letter_test', 'letter_warm', 'pct', 'what'].includes(k))), gEvents);
   const gForms = gEvents.filter((a) => a[1] === 'letter_form').map((a) => a[2].what);
   check('Google: letter_form number, curious, checkback_contact', JSON.stringify(gForms) === '["number","curious","checkback_contact"]', gForms);
   const gTaps = gEvents.filter((a) => a[1] === 'letter_tap').map((a) => a[2].what);
@@ -400,7 +400,12 @@ const visible = (page, sel) => page.isVisible(sel);
   check('from letter: param gone from the address bar', new URL(page.url()).search === '' && !/abc1234/.test(page.url()), page.url());
   check('from letter: html.from-letter set', await page.evaluate(() => document.documentElement.classList.contains('from-letter')));
   check('from letter: no letter video in the hero', !(await visible(page, '#intro')) && !(await visible(page, '.hero-std')));
-  check('from letter: review + rating + call in the hero', (await visible(page, '#heroAlt .hero-review')) && (await txt(page, '#heroAlt .hero-review footer strong')) === 'Bill D.' && (await visible(page, '#heroAlt .hero-call')) && (await page.getAttribute('#heroAlt .hero-call', 'href')) === 'tel:+16506703914');
+  check('from letter: review + rating + call in the hero', (await visible(page, '#heroAlt .hero-review')) && (await txt(page, '#heroAlt .hero-review footer strong')) === 'Bill D.' && (await visible(page, '#heroAlt .hero-call')) && (await page.getAttribute('#heroAlt .hero-call', 'href')) === 'tel:+16506803671');
+  // Ryan 12-9: letter visitors call the letter's own line on the main page (B here), every call link but the one marked "website line".
+  check('from letter: call links use the letter line', await page.evaluate(() => {
+    const all = [...document.querySelectorAll('a[href^="tel:"]')];
+    return all.every((a) => a.hasAttribute('data-keep-line') ? a.getAttribute('href') === 'tel:+16506703914' : a.getAttribute('href') === 'tel:+16506803671' && !/670-3914/.test(a.textContent));
+  }));
   check('from letter: headline unchanged', (await txt(page, '.hero h1')) === 'I buy houses in the South Bay and bring them back to life.');
   check('from letter: no horizontal scroll', await noHScroll(page));
   await shot(page, '17-home-from-letter');
@@ -464,7 +469,7 @@ const visible = (page, sel) => page.isVisible(sel);
   const cb2 = ev.find((e) => e.event === 'checkback_contact');
   check('nophoto: checkback_contact omits empty fields', cb2 && JSON.stringify(Object.keys(cb2.detail).sort()) === '["elapsed_ms","hp","note","when"]' && cb2.detail.when === '3m' && cb2.detail.note === 'Call after March', cb2 && cb2.detail);
   const dl2 = await page.evaluate(() => JSON.stringify(Array.from(window.dataLayer, (a) => Array.from(a))));
-  check('nophoto: Google gets version A, test false', /"letter_scan",\{"letter_campaign":"mf-jan-2027","letter_version":"A","letter_test":false\}/.test(dl2), dl2);
+  check('nophoto: Google gets version A, test false', /"letter_scan",\{"letter_campaign":"mf-jan-2027","letter_version":"A","letter_test":false,"letter_warm":"no"\}/.test(dl2), dl2);
   check('nophoto: no console errors', page.errors.length === 0, page.errors);
   await ctx.close();
 

@@ -32,6 +32,24 @@
         }
       } catch (e) { on = /[?&]from=letter(&|$)/.test(location.search); }
       if (on) document.documentElement.classList.add('from-letter');
+      // Letter visitors call the line of the letter they came from (Ryan 12-9), not the website line: every
+      // website-line call link (except ones marked data-keep-line) gets that number, text and link alike.
+      if (on) {
+        var line = null;
+        try { line = sessionStorage.getItem('lrg-letter-line'); } catch (e) {}
+        if (line && /^\+1\d{10}$/.test(line) && line !== '+16506703914') {
+          var d = line.slice(2), shown = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+          var swap = function () {
+            var links = document.querySelectorAll('a[href="tel:+16506703914"]:not([data-keep-line])');
+            for (var i = 0; i < links.length; i++) {
+              links[i].setAttribute('href', 'tel:' + line);
+              var w = document.createTreeWalker(links[i], NodeFilter.SHOW_TEXT), t;
+              while ((t = w.nextNode())) if (t.nodeValue.indexOf('(650) 670-3914') >= 0) t.nodeValue = t.nodeValue.replace('(650) 670-3914', shown);
+            }
+          };
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap); else swap();
+        }
+      }
     })();
   </script>
 
@@ -201,7 +219,7 @@
       </div>
       <ol class="letter-checks">
         <li><span><strong>Look me up on Google.</strong> The reviews on this page are on <a href="https://share.google/dMrwtgftgTmkra3TM" target="_blank" rel="noopener">our Google listing</a> — read them there, not here.</span></li>
-        <li><span><strong>Call the number on your letter.</strong> Each mailing has its own number so I know which letter you got; they all reach me. Or the website line, <a href="tel:+16506703914">(650) 670-3914</a>.</span></li>
+        <li><span><strong>Call the number on your letter.</strong> Each mailing has its own number so I know which letter you got; they all reach me. Or the website line, <a href="tel:+16506703914" data-keep-line>(650) 670-3914</a>.</span></li>
         <li><span><strong>Ask me anything first.</strong> No hard sell. Most people who call just want to know what their options are.</span></li>
       </ol>
     </div>

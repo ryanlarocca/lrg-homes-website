@@ -400,7 +400,8 @@
     // Google gets campaign / version / test and one plain word or number. Never the code, address or a phone number.
     try {
       if (typeof window.gtag !== 'function') return;
-      var p = { letter_campaign: CFG.campaign, letter_version: (D && typeof D.version === 'string' ? D.version.slice(0, 8) : 'none'), letter_test: !!(D && D.test === true) };
+      var p = { letter_campaign: CFG.campaign, letter_version: (D && typeof D.version === 'string' ? D.version.slice(0, 8) : 'none'), letter_test: !!(D && D.test === true),
+        letter_warm: (D && (D.warm === 'VIP' || D.warm === 'WARM')) ? D.warm : 'no' };
       if (extra) for (var k in extra) p[k] = extra[k];
       window.gtag('event', name, p);
     } catch (e) {}
@@ -926,14 +927,19 @@
   }
   if (window.LRGT) startTracking(); else document.addEventListener('DOMContentLoaded', startTracking);
 
+  // The main page's call buttons use this letter's own line when they arrive through the corner link (Ryan 12-9:
+  // big-drop letters → the letter line they came from; warm letters → the warm line). Only the line is kept, nothing personal.
+  function keepLine() { try { var n = callNumber(); if (/^\+1\d{10}$/.test(n || '')) sessionStorage.setItem('lrg-letter-line', n); } catch (e) {} }
   function loaded(data) {
     D = data; why = 'ok';
+    keepLine();
     renderData();
     showDebug();
     g('letter_scan');
   }
   function failed(reason) {
     why = reason; D = null;
+    keepLine();
     showDebug();
     g('letter_scan');
   }
