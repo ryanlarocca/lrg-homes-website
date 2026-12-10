@@ -515,6 +515,7 @@ html[data-theme="night"] .agents { background: var(--bg-2); border: 1px solid va
 .footer a { color: var(--ink-2); font-size: .93rem; display: block; margin-bottom: 8px; transition: color .2s; }
 .footer a:hover { color: var(--accent); }
 .footer-bottom { max-width: var(--max); margin: 36px auto 0; padding: 22px 24px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .82rem; }
+.footer-bottom a { display: inline; margin: 0; font-size: inherit; color: inherit; text-decoration: underline; }
 
 /* ─── INNER PAGES (how it works, thank you, articles) ─── */
 .page-hero { padding: 64px 0 40px; }
