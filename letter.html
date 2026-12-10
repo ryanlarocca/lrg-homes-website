@@ -475,6 +475,9 @@
     $('textBtn').href = smsHref(textNumber(), (D && D.text_body) || T.textBodyGeneral);
     setText('callLabel', T.call); setText('textLabel', T.text); setText('ctaNum', v.number);
     var subject = hasAddr() ? fill(T.emailSubject, v) : T.emailSubjectGeneral;
+    // Warm letters (Ryan 12-9) email his work address: the letter's code in the subject lets Mission Control
+    // make the lead from the email even when the sender isn't on a card yet. Only in the mailto, never sent to Google.
+    if (D && (D.warm === 'VIP' || D.warm === 'WARM') && code) subject += ' (letter ' + code + ')';
     $('emailBtn').href = 'mailto:' + emailAddr() + '?subject=' + encodeURIComponent(subject);
     setText('emailLabel', T.email); setText('emailAddr', emailAddr()); setText('copyBtn', T.copy);
   }
